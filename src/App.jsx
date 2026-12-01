@@ -2,8 +2,7 @@ import ItemDetailContainer from './components/ItemDetailContainer/ItemDetailCont
 import ItemListContainer from './components/ItemListContainer/ItemListContainer';
 import Navbar from './components/Navbar/Navbar';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import NotFound from './components/NotFound/Notfound';
-
+import NotFound from './components/NotFound/NotFound';
 function App() {
     return (
         <BrowserRouter>
