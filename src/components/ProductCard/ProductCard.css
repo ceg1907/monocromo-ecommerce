@@ -22,3 +22,17 @@
     font-weight: 600;
     margin: 6px 0 2px;
 }
+
+.card-link {
+    display: block;
+    text-decoration: none;
+    color: var(--color-texto);
+}
+
+.card-link:hover .img-card {
+    opacity: 0.85;
+}
+
+.img-card {
+    transition: opacity 0.3s;
+}
