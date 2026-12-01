@@ -36,8 +36,11 @@ const ItemDetailContainer = () => {
     if (error) {
         return (
             <main className='box-main'>
-                <p>{error}</p>
-                <Link to='/'>Volver al catálogo</Link>
+                <h1>Producto no encontrado</h1>
+                <p>El producto que buscás no existe o ya no está disponible.</p>
+                <Link to='/' className='btn-volver'>
+                    Volver al catálogo
+                </Link>
             </main>
         );
     }

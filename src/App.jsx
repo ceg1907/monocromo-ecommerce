@@ -2,7 +2,7 @@ import ItemDetailContainer from './components/ItemDetailContainer/ItemDetailCont
 import ItemListContainer from './components/ItemListContainer/ItemListContainer';
 import Navbar from './components/Navbar/Navbar';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Notfound from './components/NotFound/Notfound';
+import NotFound from './components/NotFound/Notfound';
 
 function App() {
     return (
@@ -22,7 +22,7 @@ function App() {
                     }
                 />
                 <Route path='/item/:id' element={<ItemDetailContainer />} />
-                <Route path='*' element={<Notfound />} />
+                <Route path='*' element={<NotFound />} />
             </Routes>
         </BrowserRouter>
     );
