@@ -46,3 +46,16 @@ body {
     color: var(--color-texto);
     font-family: var(--fuente-principal);
 }
+
+.btn-volver {
+    background-color: var(--color-texto);
+    color: var(--color-superficie);
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 999px;
+    transition: opacity 0.3s;
+}
+
+.btn-volver:hover {
+    opacity: 0.8;
+}

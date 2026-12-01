@@ -1,20 +1,21 @@
 import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import { getProductById } from '../../mock/asyncMock';
 import ItemDetail from '../ItemDetail/ItemDetail';
-
-const productId = '1';
 
 const ItemDetailContainer = () => {
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
+    const { id } = useParams();
+
     useEffect(() => {
         const getData = async () => {
             try {
                 setLoading(true);
                 setError(null);
-                const productoEncontrado = await getProductById(productId);
+                const productoEncontrado = await getProductById(id);
                 setProduct(productoEncontrado);
             } catch (err) {
                 setError(err);
@@ -23,19 +24,23 @@ const ItemDetailContainer = () => {
             }
         };
         getData();
-    }, []);
+    }, [id]);
 
     if (loading) {
         return (
             <main className='box-main'>
-                <p>cargando productos...</p>
+                <p>Cargando producto...</p>
             </main>
         );
     }
     if (error) {
         return (
             <main className='box-main'>
-                <p>Ha ocurrido un error, intenta mas tarde</p>
+                <h1>Producto no encontrado</h1>
+                <p>El producto que buscás no existe o ya no está disponible.</p>
+                <Link to='/' className='btn-volver'>
+                    Volver al catálogo
+                </Link>
             </main>
         );
     }
