@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './ItemCount.css';
 
-const ItemCount = ({ stock }) => {
+const ItemCount = ({ stock, onAdd }) => {
     const [count, setCount] = useState(1);
 
     function sumar() {
@@ -17,23 +17,31 @@ const ItemCount = ({ stock }) => {
     }
 
     return (
-        <div className='item-count'>
+        <div className='item-count-box'>
+            <div className='item-count'>
+                <button
+                    type='button'
+                    className='count-btn'
+                    onClick={restar}
+                    disabled={count <= 1}
+                    aria-label='Restar una unidad'>
+                    −
+                </button>
+                <span className='count-number'>{count}</span>
+                <button
+                    type='button'
+                    className='count-btn'
+                    onClick={sumar}
+                    disabled={count >= stock}
+                    aria-label='Sumar una unidad'>
+                    +
+                </button>
+            </div>
             <button
+                onClick={() => onAdd(count)}
                 type='button'
-                className='count-btn'
-                onClick={restar}
-                disabled={count <= 1}
-                aria-label='Restar una unidad'>
-                −
-            </button>
-            <span className='count-number'>{count}</span>
-            <button
-                type='button'
-                className='count-btn'
-                onClick={sumar}
-                disabled={count >= stock}
-                aria-label='Sumar una unidad'>
-                +
+                className='btn-agregar'>
+                Agregar al carrito
             </button>
         </div>
     );
