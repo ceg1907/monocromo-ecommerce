@@ -1,7 +1,13 @@
+import { useCart } from '../../context/CartContext';
 import ItemCount from '../ItemCount/ItemCount';
 import './ItemDetail.css';
 
 const ItemDetail = ({ product }) => {
+    const { addItem } = useCart();
+
+    const handleAdd = (count) => {
+        addItem(product, count);
+    };
     return (
         <article className='detail-product row g-5 align-items-start'>
             <div className='col-md-6'>
@@ -19,7 +25,7 @@ const ItemDetail = ({ product }) => {
                     $ {product.price.toLocaleString('es-AR')}
                 </p>
                 <p className='detail-description'>{product.description}</p>
-                <ItemCount stock={product.stock} />
+                <ItemCount stock={product.stock} onAdd={handleAdd} />
                 <p className='detail-stock'>
                     Stock disponible: {product.stock} unidades
                 </p>
