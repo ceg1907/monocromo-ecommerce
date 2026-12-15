@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
+import CartItem from '../CartItem/CartItem';
 
 const Cart = () => {
-    const { cart } = useCart();
+    const { cart, removeItem } = useCart();
     return (
         <>
             {cart.length === 0 && (
@@ -19,9 +20,15 @@ const Cart = () => {
             {cart.length > 0 && (
                 <main className='box-main'>
                     <h1>Tu carrito</h1>
-                    {cart.map((item) => (
-                        <p key={item.id}>{item.name}</p>
-                    ))}
+                    <ul className='cart-lista'>
+                        {cart.map((item) => (
+                            <CartItem
+                                key={item.id}
+                                item={item}
+                                onRemove={removeItem}
+                            />
+                        ))}
+                    </ul>
                 </main>
             )}
         </>
