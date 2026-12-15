@@ -4,6 +4,7 @@ import Navbar from './components/Navbar/Navbar';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import NotFound from './components/NotFound/NotFound';
 import { CartProvider } from './context/CartContext';
+import Cart from './components/Cart/Cart';
 function App() {
     return (
         <BrowserRouter>
@@ -23,6 +24,7 @@ function App() {
                         }
                     />
                     <Route path='/item/:id' element={<ItemDetailContainer />} />
+                    <Route path='/cart' element={<Cart />} />
                     <Route path='*' element={<NotFound />} />
                 </Routes>
             </CartProvider>
