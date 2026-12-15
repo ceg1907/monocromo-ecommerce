@@ -1,11 +1,15 @@
+import { useCart } from '../../context/CartContext';
 import './CartWidget.css';
 import { HiOutlineShoppingBag } from 'react-icons/hi2';
 
 function CartWidget() {
+    const { totalItems } = useCart();
     return (
         <div className='box-carrito'>
             <HiOutlineShoppingBag />
-            <span className='contador-carrito'>1</span>
+            {totalItems > 0 && (
+                <span className='contador-carrito'>{totalItems}</span>
+            )}
         </div>
     );
 }
