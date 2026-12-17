@@ -5,7 +5,15 @@ import CartSummary from '../CartSummary/CartSummary';
 import './Cart.css';
 
 const Cart = () => {
-    const { cart, removeItem, clear, totalItems, totalPrice } = useCart();
+    const {
+        cart,
+        removeItem,
+        clear,
+        totalItems,
+        totalPrice,
+        shipping,
+        totalConEnvio,
+    } = useCart();
     return (
         <>
             {cart.length === 0 && (
@@ -45,7 +53,8 @@ const Cart = () => {
                             </button>
                         </div>
                         <CartSummary
-                            totalItem={totalItems}
+                            shipping={shipping}
+                            totalConEnvio={totalConEnvio}
                             totalPrice={totalPrice}
                         />
                     </div>

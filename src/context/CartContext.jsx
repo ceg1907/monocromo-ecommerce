@@ -2,6 +2,9 @@
 
 import { createContext, useContext, useState } from 'react';
 
+const COSTO_ENVIO = 5000;
+const ENVIO_GRATIS_DESDE = 150000;
+
 export const CartContext = createContext();
 
 export const useCart = () => useContext(CartContext);
@@ -37,6 +40,8 @@ export function CartProvider({ children }) {
 
     const totalItems = cart.reduce((acc, p) => acc + p.quantity, 0);
     const totalPrice = cart.reduce((acc, p) => acc + p.price * p.quantity, 0);
+    const shipping = totalPrice >= ENVIO_GRATIS_DESDE ? 0 : COSTO_ENVIO;
+    const totalConEnvio = totalPrice + shipping;
 
     return (
         <CartContext.Provider
@@ -48,6 +53,8 @@ export function CartProvider({ children }) {
                 isInCart,
                 totalItems,
                 totalPrice,
+                shipping,
+                totalConEnvio,
             }}>
             {children}
         </CartContext.Provider>
