@@ -18,7 +18,13 @@ export function CartProvider({ children }) {
             if (existe) {
                 return prev.map((p) =>
                     p.id === item.id
-                        ? { ...p, quantity: p.quantity + quantity }
+                        ? {
+                              ...p,
+                              quantity: Math.min(
+                                  p.quantity + quantity,
+                                  p.stock,
+                              ),
+                          }
                         : p,
                 );
             }
@@ -28,6 +34,12 @@ export function CartProvider({ children }) {
 
     const removeItem = (id) => {
         setCart((prev) => prev.filter((p) => p.id !== id));
+    };
+
+    const updateQuantity = (id, cantidad) => {
+        setCart((prev) =>
+            prev.map((p) => (p.id === id ? { ...p, quantity: cantidad } : p)),
+        );
     };
 
     const clear = () => {
@@ -55,6 +67,7 @@ export function CartProvider({ children }) {
                 totalPrice,
                 shipping,
                 totalConEnvio,
+                updateQuantity,
             }}>
             {children}
         </CartContext.Provider>
