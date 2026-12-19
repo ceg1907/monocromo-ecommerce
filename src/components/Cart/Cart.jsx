@@ -13,6 +13,7 @@ const Cart = () => {
         totalPrice,
         shipping,
         totalConEnvio,
+        updateQuantity,
     } = useCart();
     return (
         <>
@@ -42,6 +43,7 @@ const Cart = () => {
                                         key={item.id}
                                         item={item}
                                         onRemove={removeItem}
+                                        onUpdate={updateQuantity}
                                     />
                                 ))}
                             </ul>
