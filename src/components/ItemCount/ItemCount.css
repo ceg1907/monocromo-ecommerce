@@ -42,3 +42,26 @@
     font-size: 18px;
     font-weight: 700;
 }
+
+.item-count-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-agregar {
+    background-color: var(--color-texto);
+    color: var(--color-superficie);
+    border: none;
+    border-radius: 999px;
+    padding: 0 28px;
+    height: 52px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.btn-agregar:hover {
+    opacity: 0.85;
+}
