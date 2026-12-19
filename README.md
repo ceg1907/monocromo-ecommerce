@@ -6,13 +6,15 @@ Proyecto final del curso de **React JS**. Se construye por etapas (pre-entregas)
 
 ## Estado del proyecto
 
-🚧 En desarrollo. Pre-entrega 5: navegación completa con React Router.
+🚧 En desarrollo. Pre-entrega 6: carrito de compras con Context API.
 
 ## Tecnologías
 
 - [React 19](https://react.dev/)
 - [Vite](https://vite.dev/)
 - [React Router](https://reactrouter.com/) para la navegación entre vistas
+- Context API de React para el estado global del carrito
+- `localStorage` para que el carrito se mantenga al recargar la página
 - JavaScript
 - CSS (Flexbox, Grid y variables de CSS)
 - [Bootstrap](https://getbootstrap.com/) para la grilla del detalle de producto
@@ -29,16 +31,48 @@ La aplicación usa **React Router** (`react-router-dom`). En `App.jsx`, `Browser
 | `/`             | `ItemListContainer`   | Todos los productos                                   |
 | `/category/:id` | `ItemListContainer`   | Solo los productos de la categoría indicada en la URL |
 | `/item/:id`     | `ItemDetailContainer` | El detalle del producto con ese `id`                  |
+| `/cart`         | `Cart`                | El carrito de compras                                 |
 | `*`             | `NotFound`            | Página 404 para cualquier otra dirección              |
 
 El catálogo general y las categorías **reutilizan el mismo componente**: si la URL trae una categoría, filtra; si no, muestra todo.
+
+## Carrito de compras
+
+El estado del carrito vive en un **contexto** (`src/context/CartContext.jsx`), así cualquier componente puede leerlo o modificarlo sin pasar props de componente en componente. El `CartProvider` envuelve la `Navbar` y las rutas en `App.jsx`, por eso el carrito se mantiene al navegar entre páginas.
+
+### `CartContext`
+
+- **`CartContext`**: el contexto, creado con `createContext()`.
+- **`useCart()`**: custom hook que devuelve el contenido del contexto con `useContext(CartContext)`.
+- **`CartProvider`**: componente que guarda el estado `cart` (un array de productos con su `quantity`) y comparte en su `value` estas funciones y datos:
+
+| Nombre                         | Qué hace                                                                                                    |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `addItem(item, quantity)`      | Agrega un producto. Si ya estaba, suma la cantidad sin duplicarlo, con `Math.min` para no superar el stock. |
+| `removeItem(id)`               | Elimina un producto con `.filter()`.                                                                        |
+| `updateQuantity(id, cantidad)` | Cambia la cantidad de un producto con `.map()`.                                                             |
+| `clear()`                      | Vacía el carrito.                                                                                           |
+| `isInCart(id)`                 | Devuelve `true` o `false` con `.some()`.                                                                    |
+| `totalItems`                   | Cantidad total de unidades, calculada con `.reduce()`.                                                      |
+| `totalPrice`                   | Subtotal (precio × cantidad de cada producto), calculado con `.reduce()`.                                   |
+| `shipping`                     | Costo de envío: $5.000, o gratis si el subtotal llega a $150.000.                                           |
+| `totalConEnvio`                | Total a pagar: subtotal + envío.                                                                            |
+
+Todas las actualizaciones son **inmutables**: nunca se modifica el array original, siempre se crea uno nuevo con el spread (`[...prev]`, `{ ...p }`), `.map()` o `.filter()`.
+
+### Persistencia con `localStorage`
+
+- Al arrancar, el `useState` lee el carrito guardado en `localStorage` (con `JSON.parse` dentro de un `try/catch`); si no hay nada, empieza vacío.
+- Un `useEffect` con `[cart]` como dependencia guarda el carrito con `JSON.stringify` cada vez que cambia.
+
+Así el carrito no se pierde al recargar la página ni al cerrar la pestaña.
 
 ## Componentes
 
 ### Catálogo
 
 - **Navbar**: barra de navegación. El logo es un `Link` que lleva al inicio. Las categorías (Abrigos, Tejidos, Camisas, Pantalones y Accesorios) se generan con `.map()` a partir de un array y son `NavLink` hacia `/category/:id`; la categoría activa queda resaltada con la clase `active`.
-- **CartWidget**: ícono del carrito con la cantidad de productos. Por ahora el número es fijo; más adelante va a mostrar la cantidad real del carrito.
+- **CartWidget**: botón del carrito en la Navbar. Muestra `totalItems` del contexto, y el número se oculta cuando el carrito está vacío. Si hay productos, abre un desplegable con la lista, el total y un botón "Ver carrito" (con hover en la PC y con clic en el celular). Si está vacío, al hacer clic lleva a `/cart` con `useNavigate`.
 - **ItemListContainer**: se encarga de obtener los productos. Lee la categoría de la URL con `useParams`, llama a `getProducts()` con `useEffect` y `async/await` y, si hay categoría, filtra los productos con `.filter()`. El `useEffect` tiene `[id]` como dependencia, así que vuelve a buscar cada vez que cambia la categoría. Maneja los estados de carga (`loading`) y de error (`error`), y muestra un mensaje si la categoría no tiene productos. No dibuja los productos: se los pasa a `ItemList`.
 - **ItemList**: recibe los productos por props y los recorre con `.map()`, renderizando un `ProductCard` por cada uno con `key={item.id}`.
 - **ProductCard**: componente de presentación. Recibe un producto por props y muestra su información resumida: imagen, categoría, nombre y precio. Toda la card es un `Link` hacia `/item/:id`. No tiene estado ni lógica de carga.
@@ -46,8 +80,14 @@ El catálogo general y las categorías **reutilizan el mismo componente**: si la
 ### Detalle de producto
 
 - **ItemDetailContainer**: se encarga de obtener un producto. Lee el `id` de la URL con `useParams` y llama a `getProductById(id)` con `useEffect` y `async/await`, con `[id]` como dependencia. Guarda el resultado en el estado `product` y maneja los estados de carga y de error: si el producto no existe, muestra "Producto no encontrado." y un enlace para volver al catálogo. No dibuja el detalle: se lo pasa a `ItemDetail`.
-- **ItemDetail**: componente de presentación. Recibe el producto por props y muestra la información completa en dos columnas: la imagen a la izquierda, y a la derecha la categoría, el nombre, el precio, la descripción, el stock disponible y el contador. No busca datos.
-- **ItemCount**: contador reutilizable para elegir la cantidad. Recibe el `stock` por props desde el producto, arranca en 1, no permite bajar de 1 ni superar el stock, y desactiva los botones al llegar a cada límite.
+- **ItemDetail**: muestra la información completa del producto en dos columnas: la imagen a la izquierda, y a la derecha la categoría, el nombre, el precio, la descripción, el stock disponible y el contador. Toma `addItem` del contexto con `useCart()` y le pasa al `ItemCount` la función `handleAdd`, que agrega el producto con la cantidad elegida.
+- **ItemCount**: contador para elegir la cantidad. Recibe el `stock` y la función `onAdd` por props, arranca en 1, no permite bajar de 1 ni superar el stock, y desactiva los botones al llegar a cada límite. El botón "Agregar al carrito" llama a `onAdd(count)`.
+
+### Carrito
+
+- **Cart**: página de `/cart`. Toma los datos y las funciones del contexto. Si el carrito está vacío, muestra un mensaje y un enlace para volver al catálogo; si tiene productos, muestra la cantidad de unidades, la lista de `CartItem`, el botón "Vaciar carrito" y el `CartSummary`.
+- **CartItem**: componente de presentación para cada producto del carrito: foto, nombre, precio unitario, contador para cambiar la cantidad (respetando el stock), subtotal y botón "Eliminar". Recibe el producto y las funciones `onRemove` y `onUpdate` por props.
+- **CartSummary**: resumen de la compra con el subtotal, el envío (o "Gratis") y el total, más el botón "Finalizar compra", que se conecta con el checkout en la próxima etapa.
 
 ### Otras vistas
 
@@ -136,6 +176,9 @@ npm run dev
 ```
 src/
 ├── components/
+│   ├── Cart/
+│   ├── CartItem/
+│   ├── CartSummary/
 │   ├── CartWidget/
 │   ├── ItemCount/
 │   ├── ItemDetail/
@@ -145,9 +188,11 @@ src/
 │   ├── Navbar/
 │   ├── NotFound/
 │   └── ProductCard/
+├── context/
+│   └── CartContext.jsx  # Contexto, useCart y CartProvider del carrito
 ├── mock/
 │   └── asyncMock.js   # Productos simulados, getProducts y getProductById
-├── App.jsx            # Componente principal y definición de rutas
+├── App.jsx            # Rutas y CartProvider
 ├── main.jsx           # Punto de entrada: Bootstrap, estilos globales y tipografías
 └── index.css          # Estilos globales, reset y variables de color
 ```
