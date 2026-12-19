@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import ItemCount from '../ItemCount/ItemCount';
 import './ItemDetail.css';

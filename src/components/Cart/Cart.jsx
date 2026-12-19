@@ -19,9 +19,15 @@ const Cart = () => {
         <>
             {cart.length === 0 && (
                 <main className='box-main'>
-                    <h1 className='cart-titulo'>
-                        Tu <span>carrito</span>
-                    </h1>
+                    <div className='cart-encabezado'>
+                        <h1 className='cart-titulo'>
+                            Tu <span>carrito</span>
+                        </h1>
+                        <span className='cart-unidades'>
+                            ( {totalItems}{' '}
+                            {totalItems === 1 ? 'producto' : 'productos'} )
+                        </span>
+                    </div>
                     <p>
                         Todavía no elegiste ninguna prenda. ¡Mirá la colección!
                     </p>
