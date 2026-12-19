@@ -63,3 +63,28 @@
         justify-self: start;
     }
 }
+.cart-item-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.cart-item-info h3 {
+    margin-bottom: 0;
+}
+
+.cart-item-info .item-count {
+    margin-top: 8px;
+}
+
+.cart-item .count-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+}
+
+.cart-item .count-number {
+    min-width: 28px;
+    font-size: 15px;
+}

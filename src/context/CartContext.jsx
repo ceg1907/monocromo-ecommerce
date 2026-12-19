@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
 
 const COSTO_ENVIO = 5000;
 const ENVIO_GRATIS_DESDE = 150000;
@@ -10,7 +10,17 @@ export const CartContext = createContext();
 export const useCart = () => useContext(CartContext);
 
 export function CartProvider({ children }) {
-    const [cart, setCart] = useState([]);
+    const [cart, setCart] = useState(() => {
+        try {
+            const guardado = JSON.parse(localStorage.getItem('localCart'));
+            return Array.isArray(guardado) ? guardado : [];
+        } catch {
+            return [];
+        }
+    });
+    useEffect(() => {
+        localStorage.setItem('localCart', JSON.stringify(cart));
+    }, [cart]);
 
     const addItem = (item, quantity) => {
         setCart((prev) => {
