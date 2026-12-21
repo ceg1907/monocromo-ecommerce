@@ -8,18 +8,44 @@ const AuthForm = ({
     error,
     loading,
     children,
+    conNombre,
 }) => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [nombre, setNombre] = useState('');
+    const [apellido, setApellido] = useState('');
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        onSubmit(email, password);
+        onSubmit(email, password, nombre, apellido);
     };
     return (
         <main className='box-main'>
             <form className='auth-form' onSubmit={handleSubmit}>
                 <h1>{title}</h1>
+
+                {conNombre && (
+                    <>
+                        <label>
+                            Nombre
+                            <input
+                                type='text'
+                                value={nombre}
+                                onChange={(e) => setNombre(e.target.value)}
+                                required
+                            />
+                        </label>
+                        <label>
+                            Apellido
+                            <input
+                                type='text'
+                                value={apellido}
+                                onChange={(e) => setApellido(e.target.value)}
+                                required
+                            />
+                        </label>
+                    </>
+                )}
 
                 <label>
                     Email

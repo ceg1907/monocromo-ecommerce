@@ -10,11 +10,11 @@ const Register = () => {
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
 
-    const handleRegister = async (email, password) => {
+    const handleRegister = async (email, password, nombre, apellido) => {
         try {
             setLoading(true);
             setError(null);
-            await register(email, password);
+            await register(email, password, nombre, apellido);
             navigate('/');
         } catch (err) {
             setError(getAuthErrorMessage(err));
@@ -24,6 +24,7 @@ const Register = () => {
     };
     return (
         <AuthForm
+            conNombre
             title='Crear cuenta'
             buttonText='Registrarme'
             onSubmit={handleRegister}

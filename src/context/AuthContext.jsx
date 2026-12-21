@@ -20,12 +20,17 @@ export function AuthProvider({ children }) {
         return unsubscribe;
     }, []);
 
+    const register = async (email, password, nombre, apellido) => {
+        const usuario = await registerUser(email, password, nombre, apellido);
+        setUser({ ...usuario });
+    };
+
     return (
         <AuthContext.Provider
             value={{
                 user,
                 loading,
-                register: registerUser,
+                register,
                 login: loginUser,
                 logout: logoutUser,
             }}>
