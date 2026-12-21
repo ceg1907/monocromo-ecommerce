@@ -8,6 +8,8 @@ import Cart from './components/Cart/Cart';
 import { AuthProvider } from './context/AuthContext';
 import Login from './components/Login/Login';
 import Register from './components/Register/Register';
+import Checkout from './components/Checkout/Checkout';
+import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 function App() {
     return (
         <BrowserRouter>
@@ -34,6 +36,14 @@ function App() {
                         <Route path='/cart' element={<Cart />} />
                         <Route path='/login' element={<Login />} />
                         <Route path='/register' element={<Register />} />
+                        <Route
+                            path='/checkout'
+                            element={
+                                <ProtectedRoute>
+                                    <Checkout />
+                                </ProtectedRoute>
+                            }
+                        />
                         <Route path='*' element={<NotFound />} />
                     </Routes>
                 </CartProvider>
