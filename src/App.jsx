@@ -7,6 +7,7 @@ import { CartProvider } from './context/CartContext';
 import Cart from './components/Cart/Cart';
 import { AuthProvider } from './context/AuthContext';
 import Login from './components/Login/Login';
+import Register from './components/Register/Register';
 function App() {
     return (
         <BrowserRouter>
@@ -32,6 +33,7 @@ function App() {
                         />
                         <Route path='/cart' element={<Cart />} />
                         <Route path='/login' element={<Login />} />
+                        <Route path='/register' element={<Register />} />
                         <Route path='*' element={<NotFound />} />
                     </Routes>
                 </CartProvider>
