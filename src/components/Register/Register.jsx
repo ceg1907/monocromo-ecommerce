@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useState } from 'react';
 import AuthForm from '../AuthForm/AuthForm';
@@ -6,6 +6,8 @@ import { getAuthErrorMessage } from '../../utils/authErrors';
 
 const Register = () => {
     const { register } = useAuth();
+    const location = useLocation();
+    const destino = location.state?.from?.pathname ?? '/';
     const navigate = useNavigate();
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
@@ -15,7 +17,7 @@ const Register = () => {
             setLoading(true);
             setError(null);
             await register(email, password, nombre, apellido);
-            navigate('/');
+            navigate(destino);
         } catch (err) {
             setError(getAuthErrorMessage(err));
         } finally {
