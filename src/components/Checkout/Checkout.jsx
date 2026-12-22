@@ -16,8 +16,32 @@ const Checkout = () => {
     const [orderId, setOrderId] = useState(null);
 
     const handleSubmit = async (datos) => {
+        const hayCamposVacios = Object.values(datos).some(
+            (valor) => valor.trim() === '',
+        );
+        const soloNumeros = datos.telefono.replace(/\D/g, '');
+
+        if (!user || cart.length === 0) {
+            setError('Tu sesión expiró o el carrito está vacío.');
+            return;
+        }
+
+        if (hayCamposVacios) {
+            setError('Completá todos los datos de envío.');
+            return;
+        }
+
+        if (soloNumeros.length < 8) {
+            setError('Ingresá un teléfono válido.');
+            return;
+        }
         const order = {
-            buyer: datos,
+            buyer: Object.fromEntries(
+                Object.entries(datos).map(([clave, valor]) => [
+                    clave,
+                    valor.trim(),
+                ]),
+            ),
             user: { uid: user.uid, email: user.email },
             items: cart.map((item) => ({
                 id: item.id,
