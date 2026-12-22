@@ -6,14 +6,25 @@ Proyecto final del curso de **React JS**. Se construye por etapas (pre-entregas)
 
 ## Estado del proyecto
 
-🚧 En desarrollo. Pre-entrega 6: carrito de compras con Context API.
+🚧 En desarrollo. Pre-entrega 7: integración con Firebase (Cloud Firestore y Authentication).
+
+## Funcionalidades
+
+- Catálogo de productos obtenido desde **Cloud Firestore**, con filtro por categoría hecho en el servidor (`query` + `where`).
+- Detalle de cada producto con selector de cantidad que respeta el stock.
+- Carrito global con Context API: agregar, cambiar cantidades, eliminar, vaciar, envío y total. Se guarda en `localStorage`, así no se pierde al recargar ni al iniciar sesión.
+- Registro (con nombre y apellido), inicio y cierre de sesión con **Firebase Authentication**. La sesión se mantiene al recargar la página.
+- Checkout protegido: solo se puede comprar con una sesión iniciada, y con productos en el carrito.
+- Formulario de envío validado y generación de la orden en Firestore, con su ID como confirmación.
+- Reglas de seguridad de Firestore.
 
 ## Tecnologías
 
 - [React 19](https://react.dev/)
 - [Vite](https://vite.dev/)
 - [React Router](https://reactrouter.com/) para la navegación entre vistas
-- Context API de React para el estado global del carrito
+- [Firebase](https://firebase.google.com/): Cloud Firestore (base de datos) y Firebase Authentication (usuarios)
+- Context API de React para el estado global del carrito y del usuario
 - `localStorage` para que el carrito se mantenga al recargar la página
 - JavaScript
 - CSS (Flexbox, Grid y variables de CSS)
@@ -21,127 +32,6 @@ Proyecto final del curso de **React JS**. Se construye por etapas (pre-entregas)
 - [react-icons](https://react-icons.github.io/react-icons/) para los íconos
 - [Fontsource](https://fontsource.org/) para las tipografías Bricolage Grotesque e Instrument Serif
 - ESLint
-
-## Navegación
-
-La aplicación usa **React Router** (`react-router-dom`). En `App.jsx`, `BrowserRouter` envuelve toda la app y `Routes` decide qué vista mostrar según la dirección. La `Navbar` está fuera de `Routes`, por eso se ve en todas las páginas. Los enlaces usan `Link` y `NavLink`, así que la navegación no recarga la página.
-
-| Ruta            | Componente            | Qué muestra                                           |
-| --------------- | --------------------- | ----------------------------------------------------- |
-| `/`             | `ItemListContainer`   | Todos los productos                                   |
-| `/category/:id` | `ItemListContainer`   | Solo los productos de la categoría indicada en la URL |
-| `/item/:id`     | `ItemDetailContainer` | El detalle del producto con ese `id`                  |
-| `/cart`         | `Cart`                | El carrito de compras                                 |
-| `*`             | `NotFound`            | Página 404 para cualquier otra dirección              |
-
-El catálogo general y las categorías **reutilizan el mismo componente**: si la URL trae una categoría, filtra; si no, muestra todo.
-
-## Carrito de compras
-
-El estado del carrito vive en un **contexto** (`src/context/CartContext.jsx`), así cualquier componente puede leerlo o modificarlo sin pasar props de componente en componente. El `CartProvider` envuelve la `Navbar` y las rutas en `App.jsx`, por eso el carrito se mantiene al navegar entre páginas.
-
-### `CartContext`
-
-- **`CartContext`**: el contexto, creado con `createContext()`.
-- **`useCart()`**: custom hook que devuelve el contenido del contexto con `useContext(CartContext)`.
-- **`CartProvider`**: componente que guarda el estado `cart` (un array de productos con su `quantity`) y comparte en su `value` estas funciones y datos:
-
-| Nombre                         | Qué hace                                                                                                    |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| `addItem(item, quantity)`      | Agrega un producto. Si ya estaba, suma la cantidad sin duplicarlo, con `Math.min` para no superar el stock. |
-| `removeItem(id)`               | Elimina un producto con `.filter()`.                                                                        |
-| `updateQuantity(id, cantidad)` | Cambia la cantidad de un producto con `.map()`.                                                             |
-| `clear()`                      | Vacía el carrito.                                                                                           |
-| `isInCart(id)`                 | Devuelve `true` o `false` con `.some()`.                                                                    |
-| `totalItems`                   | Cantidad total de unidades, calculada con `.reduce()`.                                                      |
-| `totalPrice`                   | Subtotal (precio × cantidad de cada producto), calculado con `.reduce()`.                                   |
-| `shipping`                     | Costo de envío: $5.000, o gratis si el subtotal llega a $150.000.                                           |
-| `totalConEnvio`                | Total a pagar: subtotal + envío.                                                                            |
-
-Todas las actualizaciones son **inmutables**: nunca se modifica el array original, siempre se crea uno nuevo con el spread (`[...prev]`, `{ ...p }`), `.map()` o `.filter()`.
-
-### Persistencia con `localStorage`
-
-- Al arrancar, el `useState` lee el carrito guardado en `localStorage` (con `JSON.parse` dentro de un `try/catch`); si no hay nada, empieza vacío.
-- Un `useEffect` con `[cart]` como dependencia guarda el carrito con `JSON.stringify` cada vez que cambia.
-
-Así el carrito no se pierde al recargar la página ni al cerrar la pestaña.
-
-## Componentes
-
-### Catálogo
-
-- **Navbar**: barra de navegación. El logo es un `Link` que lleva al inicio. Las categorías (Abrigos, Tejidos, Camisas, Pantalones y Accesorios) se generan con `.map()` a partir de un array y son `NavLink` hacia `/category/:id`; la categoría activa queda resaltada con la clase `active`.
-- **CartWidget**: botón del carrito en la Navbar. Muestra `totalItems` del contexto, y el número se oculta cuando el carrito está vacío. Si hay productos, abre un desplegable con la lista, el total y un botón "Ver carrito" (con hover en la PC y con clic en el celular). Si está vacío, al hacer clic lleva a `/cart` con `useNavigate`.
-- **ItemListContainer**: se encarga de obtener los productos. Lee la categoría de la URL con `useParams`, llama a `getProducts()` con `useEffect` y `async/await` y, si hay categoría, filtra los productos con `.filter()`. El `useEffect` tiene `[id]` como dependencia, así que vuelve a buscar cada vez que cambia la categoría. Maneja los estados de carga (`loading`) y de error (`error`), y muestra un mensaje si la categoría no tiene productos. No dibuja los productos: se los pasa a `ItemList`.
-- **ItemList**: recibe los productos por props y los recorre con `.map()`, renderizando un `ProductCard` por cada uno con `key={item.id}`.
-- **ProductCard**: componente de presentación. Recibe un producto por props y muestra su información resumida: imagen, categoría, nombre y precio. Toda la card es un `Link` hacia `/item/:id`. No tiene estado ni lógica de carga.
-
-### Detalle de producto
-
-- **ItemDetailContainer**: se encarga de obtener un producto. Lee el `id` de la URL con `useParams` y llama a `getProductById(id)` con `useEffect` y `async/await`, con `[id]` como dependencia. Guarda el resultado en el estado `product` y maneja los estados de carga y de error: si el producto no existe, muestra "Producto no encontrado." y un enlace para volver al catálogo. No dibuja el detalle: se lo pasa a `ItemDetail`.
-- **ItemDetail**: muestra la información completa del producto en dos columnas: la imagen a la izquierda, y a la derecha la categoría, el nombre, el precio, la descripción, el stock disponible y el contador. Toma `addItem` del contexto con `useCart()` y le pasa al `ItemCount` la función `handleAdd`, que agrega el producto con la cantidad elegida.
-- **ItemCount**: contador para elegir la cantidad. Recibe el `stock` y la función `onAdd` por props, arranca en 1, no permite bajar de 1 ni superar el stock, y desactiva los botones al llegar a cada límite. El botón "Agregar al carrito" llama a `onAdd(count)`.
-
-### Carrito
-
-- **Cart**: página de `/cart`. Toma los datos y las funciones del contexto. Si el carrito está vacío, muestra un mensaje y un enlace para volver al catálogo; si tiene productos, muestra la cantidad de unidades, la lista de `CartItem`, el botón "Vaciar carrito" y el `CartSummary`.
-- **CartItem**: componente de presentación para cada producto del carrito: foto, nombre, precio unitario, contador para cambiar la cantidad (respetando el stock), subtotal y botón "Eliminar". Recibe el producto y las funciones `onRemove` y `onUpdate` por props.
-- **CartSummary**: resumen de la compra con el subtotal, el envío (o "Gratis") y el total, más el botón "Finalizar compra", que se conecta con el checkout en la próxima etapa.
-
-### Otras vistas
-
-- **NotFound**: página 404 que se muestra cuando la dirección no coincide con ninguna ruta. Incluye un enlace para volver al catálogo.
-
-## Simulación de la carga de datos
-
-Todavía no hay una base de datos real, así que los productos se obtienen de un **mock** (una simulación) en `src/mock/asyncMock.js`.
-
-- El archivo tiene un array con 8 productos. Cada uno tiene `id`, `name`, `price`, `category`, `img`, `stock` y `description`.
-- El array no se exporta: la única forma de obtener los productos es esperando a una promesa, igual que con una API.
-
-### `getProducts()`: el catálogo
-
-Devuelve una **Promise** que, con `setTimeout`, se resuelve a los **2 segundos** con la lista completa de productos. Así se imita la demora de un servidor real.
-
-```js
-export const getProducts = () => {
-    return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            if (products) {
-                resolve(products);
-            } else {
-                reject('Error al conectar con el servidor de productos');
-            }
-        }, 2000);
-    });
-};
-```
-
-### `getProductById(productId)`: un producto
-
-Recibe un `productId` y devuelve una **Promise** que, a los **500 ms**, busca el producto con ese `id` usando `.find()`. Si lo encuentra, resuelve la promesa con el producto; si no existe, la rechaza con el mensaje "Producto no encontrado.". La función es dinámica: devuelve el producto que corresponde al `id` que recibe.
-
-```js
-export const getProductById = (productId) => {
-    return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            const productoEncontrado = products.find(
-                (product) => product.id === productId,
-            );
-            if (productoEncontrado) {
-                resolve(productoEncontrado);
-            } else {
-                reject('Producto no encontrado.');
-            }
-        }, 500);
-    });
-};
-```
-
-Mientras se esperan los datos, la página muestra un mensaje de carga. Si la promesa falla, muestra un mensaje de error.
-
-En las próximas etapas, este mock se va a reemplazar por **Cloud Firestore**.
 
 ## Instalación y ejecución
 
@@ -163,38 +53,242 @@ cd monocromo-ecommerce
 npm install
 ```
 
-4. Iniciar el servidor de desarrollo:
+4. Crear un archivo `.env` en la raíz del proyecto, copiando `.env.example` y completando los datos de un proyecto de Firebase (ver [Variables de entorno](#variables-de-entorno)).
+5. Iniciar el servidor de desarrollo:
 
 ```bash
 npm run dev
 ```
 
-5. Abrir en el navegador la dirección que aparece en la terminal (por defecto, `http://localhost:5173`).
+6. Abrir en el navegador la dirección que aparece en la terminal (por defecto, `http://localhost:5173`).
+
+### Cargar los productos en Firestore
+
+El proyecto incluye un script que sube los productos de `scripts/data/products.json` a la colección `products`. Se usa una sola vez, con la base de datos en modo de prueba (las reglas definitivas no permiten escribir productos):
+
+```bash
+npm run seed
+```
+
+## Variables de entorno
+
+La configuración de Firebase se lee desde un archivo `.env` (que **no** se sube al repositorio: está en `.gitignore`). El archivo `.env.example` muestra los nombres de las variables necesarias, sin valores:
+
+```
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+```
+
+Todas empiezan con `VITE_` porque Vite solo expone al código las variables con ese prefijo. Los valores se obtienen en la consola de Firebase, al registrar una app web en el proyecto.
+
+## Firebase
+
+La conexión está centralizada en `src/firebase/config.js`, que inicializa Firebase con las variables de entorno y exporta:
+
+- **`db`**: la instancia de Cloud Firestore.
+- **`auth`**: la instancia de Firebase Authentication.
+
+La lógica que habla con Firebase está separada de los componentes, en `src/services/`:
+
+| Archivo              | Funciones                                                                                                            |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `productsService.js` | `getProducts(categoryId)` con `getDocs` (y `query` + `where` si hay categoría), y `getProductById(id)` con `getDoc`. |
+| `authService.js`     | `registerUser` (crea la cuenta y guarda el nombre con `updateProfile`), `loginUser` y `logoutUser`.                  |
+| `orderService.js`    | `createOrder(order)`: guarda la orden con `addDoc` y la fecha con `serverTimestamp()`, y devuelve el ID.             |
+
+### Colecciones de Firestore
+
+#### `products`
+
+Un documento por producto. El ID lo genera Firestore y la app lo agrega al objeto como `id`.
+
+```json
+{
+    "name": "Abrigo largo de lana",
+    "description": "Abrigo recto con forro liviano, solapa ancha y dos bolsillos. Largo debajo de la rodilla.",
+    "price": 189000,
+    "img": "/img/abrigo.jpg",
+    "category": "abrigos",
+    "stock": 4
+}
+```
+
+Las categorías son `abrigos`, `tejidos`, `camisas`, `pantalones` y `accesorios`.
+
+#### `orders`
+
+Un documento por compra, creado con `addDoc`. Ejemplo de estructura:
+
+```json
+{
+    "buyer": {
+        "nombre": "Cristina Gonzalez",
+        "telefono": "2991234567",
+        "direccion": "Av. Argentina 123",
+        "ciudad": "Neuquén",
+        "codigoPostal": "8300"
+    },
+    "user": {
+        "uid": "Xy12AbCd...",
+        "email": "cliente@mail.com"
+    },
+    "items": [
+        {
+            "id": "7MwAyuWf8kiIT3ZiLKrS",
+            "name": "Abrigo largo de lana",
+            "price": 189000,
+            "quantity": 1
+        },
+        {
+            "id": "8vQxWlhwi4c4QuAy0pcf",
+            "name": "Sweater cuello alto",
+            "price": 74000,
+            "quantity": 2
+        }
+    ],
+    "subtotal": 337000,
+    "shipping": 0,
+    "total": 337000,
+    "createdAt": "serverTimestamp()"
+}
+```
+
+- **`buyer`**: los datos de entrega del formulario del checkout.
+- **`user`**: el usuario autenticado que hizo la compra.
+- **`items`**: solo los datos necesarios de cada producto (ID, nombre, precio unitario y cantidad).
+- **`subtotal`**, **`shipping`** y **`total`**: el envío cuesta $5.000 y es gratis desde $150.000.
+- **`createdAt`**: la fecha la pone el servidor de Firebase con `serverTimestamp()`.
+
+### Reglas de seguridad
+
+Las reglas están en `firestore.rules` y publicadas en la consola de Firebase:
+
+- **`products`**: cualquiera puede leerlos; nadie puede crearlos, modificarlos ni borrarlos desde la app.
+- **`orders`**: solo un usuario autenticado puede crear una orden, y solo a su propio nombre (`user.uid` tiene que ser el suyo). Cada usuario puede leer únicamente sus órdenes. Las órdenes no se pueden modificar ni borrar.
+
+## Navegación
+
+La aplicación usa **React Router** (`react-router-dom`). En `App.jsx`, `BrowserRouter` envuelve toda la app y `Routes` decide qué vista mostrar según la dirección. La `Navbar` está fuera de `Routes`, por eso se ve en todas las páginas.
+
+| Ruta            | Componente            | Qué muestra                                           |
+| --------------- | --------------------- | ----------------------------------------------------- |
+| `/`             | `ItemListContainer`   | Todos los productos                                   |
+| `/category/:id` | `ItemListContainer`   | Solo los productos de la categoría indicada en la URL |
+| `/item/:id`     | `ItemDetailContainer` | El detalle del producto con ese `id`                  |
+| `/cart`         | `Cart`                | El carrito de compras                                 |
+| `/login`        | `Login`               | Inicio de sesión                                      |
+| `/register`     | `Register`            | Registro de usuario                                   |
+| `/checkout`     | `Checkout`            | Datos de envío y confirmación (ruta protegida)        |
+| `*`             | `NotFound`            | Página 404 para cualquier otra dirección              |
+
+### Ruta protegida
+
+`/checkout` está envuelta en **`ProtectedRoute`**:
+
+- Mientras Firebase verifica la sesión, muestra "Verificando sesión...".
+- Si no hay usuario, redirige a `/login` con `<Navigate>` y guarda en el `state` la página de origen.
+- Después de iniciar sesión (o de registrarse), el usuario vuelve a la página de donde venía, con el carrito intacto.
+
+## Estado global
+
+### `AuthContext`
+
+En `src/context/AuthContext.jsx`. Envuelve toda la app (por fuera del `CartProvider`) y comparte:
+
+| Nombre     | Qué es                                                                                          |
+| ---------- | ----------------------------------------------------------------------------------------------- |
+| `user`     | El usuario autenticado, o `null` si no hay sesión.                                              |
+| `loading`  | `true` mientras se valida la sesión inicial.                                                    |
+| `register` | Registra un usuario con email, contraseña, nombre y apellido, y actualiza `user` con su nombre. |
+| `login`    | Inicia sesión con email y contraseña.                                                           |
+| `logout`   | Cierra la sesión.                                                                               |
+
+Un `useEffect` usa **`onAuthStateChanged`** para escuchar los cambios de sesión: así el estado se mantiene sincronizado y la sesión no se pierde al recargar la página.
+
+### `CartContext`
+
+En `src/context/CartContext.jsx`. Comparte el estado `cart` (un array de productos con su `quantity`) y:
+
+| Nombre                         | Qué hace                                                                                                    |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `addItem(item, quantity)`      | Agrega un producto. Si ya estaba, suma la cantidad sin duplicarlo, con `Math.min` para no superar el stock. |
+| `removeItem(id)`               | Elimina un producto con `.filter()`.                                                                        |
+| `updateQuantity(id, cantidad)` | Cambia la cantidad de un producto con `.map()`.                                                             |
+| `clear()`                      | Vacía el carrito.                                                                                           |
+| `isInCart(id)`                 | Devuelve `true` o `false` con `.some()`.                                                                    |
+| `totalItems`                   | Cantidad total de unidades, calculada con `.reduce()`.                                                      |
+| `totalPrice`                   | Subtotal (precio × cantidad de cada producto), calculado con `.reduce()`.                                   |
+| `shipping`                     | Costo de envío: $5.000, o gratis si el subtotal llega a $150.000.                                           |
+| `totalConEnvio`                | Total a pagar: subtotal + envío.                                                                            |
+
+Todas las actualizaciones son **inmutables**: siempre se crea un array nuevo con el spread, `.map()` o `.filter()`. Al arrancar, el carrito se lee de `localStorage`, y un `useEffect` con `[cart]` lo guarda cada vez que cambia.
+
+## Componentes
+
+### Catálogo
+
+- **Navbar**: logo (`Link` al inicio), categorías generadas con `.map()` como `NavLink` hacia `/category/:id`, el `UserMenu` y el `CartWidget`.
+- **UserMenu**: si hay sesión, muestra "Hola, nombre", el email y un botón con ícono para cerrar sesión; si no, un ícono que lleva al login. No muestra nada mientras se valida la sesión.
+- **CartWidget**: botón del carrito con la cantidad de unidades. Si hay productos, abre un desplegable con la lista, el total y "Ver carrito"; si está vacío, lleva a `/cart`.
+- **ItemListContainer**: lee la categoría de la URL con `useParams` y pide los productos a Firestore con `getProducts(id)`. Maneja la carga, los errores y el caso de una categoría sin productos. Se los pasa a `ItemList`.
+- **ItemList** y **ProductCard**: muestran la grilla de productos; cada card es un `Link` al detalle.
+
+### Detalle de producto
+
+- **ItemDetailContainer**: lee el `id` de la URL y obtiene el producto con `getProductById(id)`. Si no existe, muestra "Producto no encontrado" y un enlace al catálogo.
+- **ItemDetail**: la información completa del producto y el `ItemCount`; al agregar, llama a `addItem` del carrito.
+- **ItemCount**: contador que no baja de 1 ni supera el stock, con el botón "Agregar al carrito".
+
+### Carrito
+
+- **Cart**: la página `/cart`, con el estado vacío, la cantidad de unidades, la lista de `CartItem`, "Vaciar carrito" y el `CartSummary`.
+- **CartItem**: cada producto, con su contador, subtotal y botón "Eliminar".
+- **CartSummary**: subtotal, envío, total y el enlace "Finalizar compra" a `/checkout`.
+
+### Usuarios
+
+- **AuthForm**: formulario reutilizable de email y contraseña (y nombre y apellido en el registro, con la prop `conNombre`). Muestra los errores y el estado de carga.
+- **Login** y **Register**: usan `AuthForm`, llaman a `login` o `register` del contexto, traducen los errores de Firebase al español (`src/utils/authErrors.js`) y redirigen a la página de origen.
+- **ProtectedRoute**: protege las rutas privadas (ver [Ruta protegida](#ruta-protegida)).
+
+### Checkout
+
+- **Checkout**: contenedor de la compra. Si el carrito está vacío, redirige a `/cart`. Al confirmar, verifica que haya usuario, productos y datos válidos; arma la orden, la guarda con `createOrder` y **recién después de que se guardó** vacía el carrito y muestra el ID. Si falla, el carrito se conserva y se muestra un mensaje de error.
+- **CheckoutForm**: formulario de envío (nombre y apellido, teléfono, dirección, ciudad y código postal), con un solo estado objeto y el nombre precompletado del usuario.
+- **OrderSummary**: el detalle del pedido, con cada producto, el envío y el total.
+
+### Otras vistas
+
+- **NotFound**: página 404 con un enlace para volver al catálogo.
 
 ## Estructura
 
 ```
-src/
-├── components/
-│   ├── Cart/
-│   ├── CartItem/
-│   ├── CartSummary/
-│   ├── CartWidget/
-│   ├── ItemCount/
-│   ├── ItemDetail/
-│   ├── ItemDetailContainer/
-│   ├── ItemList/
-│   ├── ItemListContainer/
-│   ├── Navbar/
-│   ├── NotFound/
-│   └── ProductCard/
-├── context/
-│   └── CartContext.jsx  # Contexto, useCart y CartProvider del carrito
-├── mock/
-│   └── asyncMock.js   # Productos simulados, getProducts y getProductById
-├── App.jsx            # Rutas y CartProvider
-├── main.jsx           # Punto de entrada: Bootstrap, estilos globales y tipografías
-└── index.css          # Estilos globales, reset y variables de color
+├── scripts/
+│   ├── data/products.json   # Productos para cargar en Firestore
+│   └── seedProducts.js      # Script de carga inicial (npm run seed)
+├── src/
+│   ├── components/          # Un componente por carpeta, con su CSS
+│   ├── context/
+│   │   ├── AuthContext.jsx  # Usuario, sesión, registro, login y logout
+│   │   └── CartContext.jsx  # Carrito, totales y envío
+│   ├── firebase/
+│   │   └── config.js        # Inicialización de Firebase: db y auth
+│   ├── services/
+│   │   ├── authService.js
+│   │   ├── orderService.js
+│   │   └── productsService.js
+│   ├── utils/
+│   │   └── authErrors.js    # Traducción de los errores de Firebase Auth
+│   ├── App.jsx              # Providers y rutas
+│   ├── main.jsx             # Punto de entrada: Bootstrap, estilos globales y tipografías
+│   └── index.css            # Estilos globales, reset y variables de color
+├── .env.example             # Nombres de las variables de entorno
+└── firestore.rules          # Reglas de seguridad de Firestore
 ```
 
 ## Autora

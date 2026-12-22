@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import './Navbar.css';
 import CartWidget from '../CartWidget/CartWidget';
+import UserMenu from '../UserMenu/UserMenu';
 
 const categorias = [
     'abrigos',
@@ -29,7 +30,10 @@ function Navbar() {
                     ))}
                 </ul>
             </nav>
-            <CartWidget />
+            <div className='navbar-acciones'>
+                <UserMenu />
+                <CartWidget />
+            </div>
         </header>
     );
 }

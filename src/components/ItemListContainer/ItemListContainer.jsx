@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import './ItemListContainer.css';
-import { getProducts } from '../../mock/asyncMock';
+import { getProducts } from '../../services/productsService';
 import ItemList from '../ItemList/ItemList';
 
 function ItemListContainer({ greeting }) {
@@ -16,13 +16,9 @@ function ItemListContainer({ greeting }) {
             try {
                 setLoading(true);
                 setError(null);
-                const products = await getProducts();
+                const products = await getProducts(id);
 
-                const productosFiltrados = id
-                    ? products.filter((product) => product.category === id)
-                    : products;
-
-                setItems(productosFiltrados);
+                setItems(products);
             } catch (err) {
                 setError(err);
             } finally {

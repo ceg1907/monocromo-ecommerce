@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './CartSummary.css';
 
 const CartSummary = ({ shipping, totalPrice, totalConEnvio }) => {
@@ -9,7 +10,7 @@ const CartSummary = ({ shipping, totalPrice, totalConEnvio }) => {
                 <span>${totalPrice.toLocaleString('es-AR')}</span>
             </p>
             <p className='summary-row'>
-                <span>Envio</span>
+                <span>Envío</span>
                 <span>
                     {shipping === 0
                         ? 'Gratis'
@@ -20,9 +21,9 @@ const CartSummary = ({ shipping, totalPrice, totalConEnvio }) => {
                 <span>Total</span>
                 <span>${totalConEnvio.toLocaleString('es-AR')}</span>
             </p>
-            <button type='button' className='summary-checkout'>
+            <Link to='/checkout' className='summary-checkout'>
                 Finalizar compra
-            </button>
+            </Link>
         </aside>
     );
 };
