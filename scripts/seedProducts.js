@@ -1,3 +1,4 @@
+/* global process */
 import { readFile } from 'node:fs/promises';
 import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, doc, writeBatch } from 'firebase/firestore';
