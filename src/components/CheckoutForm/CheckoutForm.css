@@ -11,8 +11,8 @@
 
 .checkout-campos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .checkout-campo {
@@ -60,4 +60,10 @@
 .checkout-form .btn-volver:disabled {
     opacity: 0.5;
     cursor: progress;
+}
+
+@media (max-width: 576px) {
+    .checkout-campos {
+        grid-template-columns: 1fr;
+    }
 }

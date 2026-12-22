@@ -10,7 +10,7 @@ const CartSummary = ({ shipping, totalPrice, totalConEnvio }) => {
                 <span>${totalPrice.toLocaleString('es-AR')}</span>
             </p>
             <p className='summary-row'>
-                <span>Envio</span>
+                <span>Envío</span>
                 <span>
                     {shipping === 0
                         ? 'Gratis'

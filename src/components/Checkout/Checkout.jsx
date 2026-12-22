@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useState } from 'react';
 import { createOrder } from '../../services/orderService';
 import CheckoutForm from '../CheckoutForm/CheckoutForm';
+import OrderSummary from '../OrderSummary/OrderSummary';
 import './Checkout.css';
 
 const Checkout = () => {
@@ -76,6 +77,12 @@ const Checkout = () => {
                     email={user.email}
                     onSubmit={handleSubmit}
                     loading={loading}
+                />
+                <OrderSummary
+                    items={cart}
+                    subtotal={totalPrice}
+                    shipping={shipping}
+                    total={totalConEnvio}
                 />
             </div>
             {error && <p className='auth-error'>{error}</p>}

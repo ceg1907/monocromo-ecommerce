@@ -25,9 +25,7 @@ const CheckoutForm = ({ nombreInicial, email, onSubmit, loading }) => {
             </h1>
 
             <div className='checkout-campos'>
-                <label
-                    className='checkout-campo checkout-campo-ancho'
-                    htmlFor='checkout-nombre'>
+                <label className='checkout-campo' htmlFor='checkout-nombre'>
                     Nombre y apellido *
                     <input
                         id='checkout-nombre'
@@ -38,9 +36,7 @@ const CheckoutForm = ({ nombreInicial, email, onSubmit, loading }) => {
                         required
                     />
                 </label>
-                <label
-                    className='checkout-campo checkout-campo-ancho'
-                    htmlFor='checkout-telefono'>
+                <label className='checkout-campo' htmlFor='checkout-telefono'>
                     Teléfono *
                     <input
                         id='checkout-telefono'
@@ -64,9 +60,7 @@ const CheckoutForm = ({ nombreInicial, email, onSubmit, loading }) => {
                         required
                     />
                 </label>
-                <label
-                    className='checkout-campo checkout-campo-ancho'
-                    htmlFor='checkout-ciudad'>
+                <label className='checkout-campo' htmlFor='checkout-ciudad'>
                     Ciudad *
                     <input
                         id='checkout-ciudad'
@@ -78,7 +72,7 @@ const CheckoutForm = ({ nombreInicial, email, onSubmit, loading }) => {
                     />
                 </label>
                 <label
-                    className='checkout-campo checkout-campo-ancho'
+                    className='checkout-campo'
                     htmlFor='checkout-codigo-postal'>
                     Código postal *
                     <input
