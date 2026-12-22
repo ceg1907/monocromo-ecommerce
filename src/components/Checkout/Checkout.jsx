@@ -1,15 +1,84 @@
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
+import { useAuth } from '../../context/AuthContext';
+import { useState } from 'react';
+import { createOrder } from '../../services/orderService';
+import CheckoutForm from '../CheckoutForm/CheckoutForm';
+import './Checkout.css';
 
 const Checkout = () => {
-    const { cart } = useCart();
+    const { user } = useAuth();
+    const { cart, clear, totalPrice, shipping, totalConEnvio } = useCart();
+
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+    const [orderId, setOrderId] = useState(null);
+
+    const handleSubmit = async (datos) => {
+        const order = {
+            buyer: datos,
+            user: { uid: user.uid, email: user.email },
+            items: cart.map((item) => ({
+                id: item.id,
+                name: item.name,
+                price: item.price,
+                quantity: item.quantity,
+            })),
+            subtotal: totalPrice,
+            shipping,
+            total: totalConEnvio,
+        };
+        try {
+            setLoading(true);
+            setError(null);
+            const orderId = await createOrder(order);
+            setOrderId(orderId);
+            clear();
+        } catch {
+            setError('No pudimos generar la orden. Intentá de nuevo');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    if (orderId) {
+        return (
+            <main className='box-main'>
+                <div className='checkout-ok'>
+                    <h1 className='cart-titulo'>
+                        ¡Gracias por <span>tu compra!</span>
+                    </h1>
+                    <p>
+                        Tu orden quedó registrada. Guardá este número para
+                        cualquier consulta.
+                    </p>
+                    <div className='checkout-id'>
+                        <span>ID de la orden</span>
+                        <strong>{orderId}</strong>
+                    </div>
+                    <Link to='/' className='btn-volver'>
+                        Volver a la tienda
+                    </Link>
+                </div>
+            </main>
+        );
+    }
+
     if (cart.length === 0) {
         return <Navigate to='/cart' replace />;
     }
 
     return (
         <main className='box-main'>
-            <h1>Finalizar compra</h1>
+            <div className='cart-layout'>
+                <CheckoutForm
+                    nombreInicial={user.displayName ?? ''}
+                    email={user.email}
+                    onSubmit={handleSubmit}
+                    loading={loading}
+                />
+            </div>
+            {error && <p className='auth-error'>{error}</p>}
         </main>
     );
 };

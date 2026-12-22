@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './CheckoutForm.css';
 
 const CheckoutForm = ({ nombreInicial, email, onSubmit, loading }) => {
     const [datos, setDatos] = useState({
