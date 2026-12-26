@@ -3,6 +3,7 @@ import { useCart } from '../../context/CartContext';
 import CartItem from '../CartItem/CartItem';
 import CartSummary from '../CartSummary/CartSummary';
 import './Cart.css';
+import CheckoutSteps from '../CheckoutSteps/CheckoutSteps';
 
 const Cart = () => {
     const {
@@ -32,6 +33,7 @@ const Cart = () => {
             )}
             {cart.length > 0 && (
                 <main className='box-main'>
+                    <CheckoutSteps currentStep={1} />
                     <div className='cart-encabezado'>
                         <h1 className='cart-titulo'>
                             Tu <span>carrito</span>

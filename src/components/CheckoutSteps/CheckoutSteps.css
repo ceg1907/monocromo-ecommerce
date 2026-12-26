@@ -1,0 +1,25 @@
+.checkout-steps {
+    list-style: none;
+    align-self: flex-start;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 4px;
+    border-radius: 999px;
+    background-color: var(--color-fondo-suave);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.step {
+    padding: 10px 18px;
+    border-radius: 999px;
+    color: var(--color-texto-secundario);
+}
+
+.step.active {
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+    font-weight: 600;
+}

@@ -100,3 +100,49 @@ body {
     color: var(--color-texto);
     font-size: 18px;
 }
+
+.btn-circulo.btn-claro {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+.btn-circulo.btn-claro:hover {
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+}
+
+.btn-claro .btn-circulo-icono {
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+}
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--color-texto-secundario);
+    border-top-color: var(--color-fondo);
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
+}
+
+.btn-secundario {
+    min-height: 56px;
+    padding: 0 24px;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-secundario:hover {
+    background-color: var(--color-fondo-suave);
+}
