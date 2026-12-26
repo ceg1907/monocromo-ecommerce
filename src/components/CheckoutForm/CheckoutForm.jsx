@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './CheckoutForm.css';
+import { HiOutlineArrowRight } from 'react-icons/hi2';
 
 const CheckoutForm = ({ nombreInicial, email, onSubmit, loading }) => {
     const [datos, setDatos] = useState({
@@ -90,8 +91,11 @@ const CheckoutForm = ({ nombreInicial, email, onSubmit, loading }) => {
                 * Obligatorios. La orden se guarda con tu email: {email}
             </p>
 
-            <button type='submit' className='btn-volver' disabled={loading}>
+            <button type='submit' className='btn-circulo' disabled={loading}>
                 {loading ? 'Generando orden...' : 'Confirmar compra'}
+                <span className='btn-circulo-icono' aria-hidden='true'>
+                    <HiOutlineArrowRight strokeWidth={2} />
+                </span>
             </button>
         </form>
     );

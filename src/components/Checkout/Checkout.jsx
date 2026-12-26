@@ -6,6 +6,7 @@ import { createOrder } from '../../services/orderService';
 import CheckoutForm from '../CheckoutForm/CheckoutForm';
 import OrderSummary from '../OrderSummary/OrderSummary';
 import './Checkout.css';
+import { HiOutlineArrowRight } from 'react-icons/hi2';
 
 const Checkout = () => {
     const { user } = useAuth();
@@ -81,8 +82,11 @@ const Checkout = () => {
                         <span>ID de la orden</span>
                         <strong>{orderId}</strong>
                     </div>
-                    <Link to='/' className='btn-volver'>
+                    <Link to='/' className='btn-circulo'>
                         Volver a la tienda
+                        <span className='btn-circulo-icono' aria-hidden='true'>
+                            <HiOutlineArrowRight strokeWidth={2} />
+                        </span>
                     </Link>
                 </div>
             </main>

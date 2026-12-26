@@ -23,6 +23,9 @@ const CartSummary = ({ shipping, totalPrice, totalConEnvio }) => {
             </p>
             <Link to='/checkout' className='summary-checkout'>
                 Finalizar compra
+                <span className='btn-circulo-icono' aria-hidden='true'>
+                    <HiOutlineArrowRight strokeWidth={2} />
+                </span>
             </Link>
         </aside>
     );
