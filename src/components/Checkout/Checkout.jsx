@@ -121,6 +121,7 @@ const Checkout = () => {
                         nombreInicial={user.displayName ?? ''}
                         email={user.email}
                         onSubmit={handleEnvio}
+                        datosIniciales={datosEnvio}
                     />
                 ) : (
                     <PaymentStep

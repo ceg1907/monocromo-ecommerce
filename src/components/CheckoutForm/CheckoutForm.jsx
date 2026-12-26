@@ -2,14 +2,16 @@ import { useState } from 'react';
 import './CheckoutForm.css';
 import { HiOutlineArrowRight } from 'react-icons/hi2';
 
-const CheckoutForm = ({ nombreInicial, email, onSubmit }) => {
-    const [datos, setDatos] = useState({
-        nombre: nombreInicial,
-        telefono: '',
-        direccion: '',
-        ciudad: '',
-        codigoPostal: '',
-    });
+const CheckoutForm = ({ nombreInicial, email, onSubmit, datosIniciales }) => {
+    const [datos, setDatos] = useState(
+        datosIniciales ?? {
+            nombre: nombreInicial,
+            telefono: '',
+            direccion: '',
+            ciudad: '',
+            codigoPostal: '',
+        },
+    );
 
     const handleChange = (e) => {
         setDatos({ ...datos, [e.target.name]: e.target.value });
