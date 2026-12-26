@@ -6,7 +6,7 @@ import { createOrder } from '../../services/orderService';
 import CheckoutForm from '../CheckoutForm/CheckoutForm';
 import OrderSummary from '../OrderSummary/OrderSummary';
 import './Checkout.css';
-import { HiOutlineArrowRight } from 'react-icons/hi2';
+import { HiOutlineArrowRight, HiOutlineCheck } from 'react-icons/hi2';
 
 const Checkout = () => {
     const { user } = useAuth();
@@ -71,6 +71,9 @@ const Checkout = () => {
         return (
             <main className='box-main'>
                 <div className='checkout-ok'>
+                    <span className='checkout-ok-icono' aria-hidden='true'>
+                        <HiOutlineCheck />
+                    </span>
                     <h1 className='cart-titulo'>
                         ¡Gracias por <span>tu compra!</span>
                     </h1>

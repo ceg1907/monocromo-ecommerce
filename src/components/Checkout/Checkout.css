@@ -41,3 +41,15 @@
     font-weight: normal;
     word-break: break-all;
 }
+
+.checkout-ok-icono {
+    width: 88px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+    font-size: 38px;
+}
