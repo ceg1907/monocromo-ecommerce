@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import './CartSummary.css';
+import { HiOutlineArrowRight } from 'react-icons/hi2';
 
 const CartSummary = ({ shipping, totalPrice, totalConEnvio }) => {
     return (

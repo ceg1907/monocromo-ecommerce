@@ -1,4 +1,4 @@
-const OrderSummary = ({ subtotal, shipping, total, items }) => {
+const OrderSummary = ({ subtotal, shipping, total, items, totalItems }) => {
     return (
         <aside className='cart-summary'>
             <h2>Tu pedido</h2>
@@ -27,7 +27,7 @@ const OrderSummary = ({ subtotal, shipping, total, items }) => {
                 </span>
             </p>
             <p className='summary-total'>
-                <span>Total</span>
+                <span>Total · {totalItems} u.</span>
                 <span>${total.toLocaleString('es-AR')}</span>
             </p>
         </aside>

@@ -10,7 +10,8 @@ import { HiOutlineArrowRight, HiOutlineCheck } from 'react-icons/hi2';
 
 const Checkout = () => {
     const { user } = useAuth();
-    const { cart, clear, totalPrice, shipping, totalConEnvio } = useCart();
+    const { cart, clear, totalPrice, shipping, totalConEnvio, totalItems } =
+        useCart();
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
@@ -114,6 +115,7 @@ const Checkout = () => {
                     subtotal={totalPrice}
                     shipping={shipping}
                     total={totalConEnvio}
+                    totalItems={totalItems}
                 />
             </div>
             {error && <p className='auth-error'>{error}</p>}
