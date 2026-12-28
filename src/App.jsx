@@ -10,6 +10,7 @@ import Login from './components/Login/Login';
 import Register from './components/Register/Register';
 import Checkout from './components/Checkout/Checkout';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
+import Home from './components/Home/Home';
 function App() {
     return (
         <BrowserRouter>
@@ -17,12 +18,7 @@ function App() {
                 <CartProvider>
                     <Navbar />
                     <Routes>
-                        <Route
-                            path='/'
-                            element={
-                                <ItemListContainer greeting='Bienvenida a monocromo: el gris también es un color' />
-                            }
-                        />
+                        <Route path='/' element={<Home />} />
                         <Route
                             path='/category/:id'
                             element={
