@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import './CartSummary.css';
+import { HiOutlineArrowRight } from 'react-icons/hi2';
 
 const CartSummary = ({ shipping, totalPrice, totalConEnvio }) => {
     return (
@@ -21,8 +22,11 @@ const CartSummary = ({ shipping, totalPrice, totalConEnvio }) => {
                 <span>Total</span>
                 <span>${totalConEnvio.toLocaleString('es-AR')}</span>
             </p>
-            <Link to='/checkout' className='summary-checkout'>
-                Finalizar compra
+            <Link to='/checkout' className='btn-circulo btn-claro'>
+                Iniciar compra
+                <span className='btn-circulo-icono' aria-hidden='true'>
+                    <HiOutlineArrowRight strokeWidth={2} />
+                </span>
             </Link>
         </aside>
     );

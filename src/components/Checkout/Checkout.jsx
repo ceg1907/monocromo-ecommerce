@@ -6,26 +6,26 @@ import { createOrder } from '../../services/orderService';
 import CheckoutForm from '../CheckoutForm/CheckoutForm';
 import OrderSummary from '../OrderSummary/OrderSummary';
 import './Checkout.css';
+import { HiOutlineArrowRight, HiOutlineCheck } from 'react-icons/hi2';
+import CheckoutSteps from '../CheckoutSteps/CheckoutSteps';
+import PaymentStep from '../PaymentStep/PaymentStep';
 
 const Checkout = () => {
     const { user } = useAuth();
-    const { cart, clear, totalPrice, shipping, totalConEnvio } = useCart();
+    const { cart, clear, totalPrice, shipping, totalConEnvio, totalItems } =
+        useCart();
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [orderId, setOrderId] = useState(null);
+    const [step, setStep] = useState(2);
+    const [datosEnvio, setDatosEnvio] = useState(null);
 
-    const handleSubmit = async (datos) => {
+    const handleEnvio = (datos) => {
         const hayCamposVacios = Object.values(datos).some(
             (valor) => valor.trim() === '',
         );
         const soloNumeros = datos.telefono.replace(/\D/g, '');
-
-        if (!user || cart.length === 0) {
-            setError('Tu sesión expiró o el carrito está vacío.');
-            return;
-        }
-
         if (hayCamposVacios) {
             setError('Completá todos los datos de envío.');
             return;
@@ -35,9 +35,20 @@ const Checkout = () => {
             setError('Ingresá un teléfono válido.');
             return;
         }
+        setDatosEnvio(datos);
+        setError(null);
+        setStep(3);
+    };
+
+    const handleConfirm = async (paymentMethod) => {
+        if (!user || cart.length === 0) {
+            setError('Tu sesión expiró o el carrito está vacío.');
+            return;
+        }
+
         const order = {
             buyer: Object.fromEntries(
-                Object.entries(datos).map(([clave, valor]) => [
+                Object.entries(datosEnvio).map(([clave, valor]) => [
                     clave,
                     valor.trim(),
                 ]),
@@ -52,6 +63,7 @@ const Checkout = () => {
             subtotal: totalPrice,
             shipping,
             total: totalConEnvio,
+            paymentMethod,
         };
         try {
             setLoading(true);
@@ -69,7 +81,11 @@ const Checkout = () => {
     if (orderId) {
         return (
             <main className='box-main'>
+                <CheckoutSteps currentStep={4} />
                 <div className='checkout-ok'>
+                    <span className='checkout-ok-icono' aria-hidden='true'>
+                        <HiOutlineCheck />
+                    </span>
                     <h1 className='cart-titulo'>
                         ¡Gracias por <span>tu compra!</span>
                     </h1>
@@ -81,8 +97,11 @@ const Checkout = () => {
                         <span>ID de la orden</span>
                         <strong>{orderId}</strong>
                     </div>
-                    <Link to='/' className='btn-volver'>
+                    <Link to='/' className='btn-circulo'>
                         Volver a la tienda
+                        <span className='btn-circulo-icono' aria-hidden='true'>
+                            <HiOutlineArrowRight strokeWidth={2} />
+                        </span>
                     </Link>
                 </div>
             </main>
@@ -95,18 +114,28 @@ const Checkout = () => {
 
     return (
         <main className='box-main'>
+            <CheckoutSteps currentStep={step} />
             <div className='cart-layout'>
-                <CheckoutForm
-                    nombreInicial={user.displayName ?? ''}
-                    email={user.email}
-                    onSubmit={handleSubmit}
-                    loading={loading}
-                />
+                {step === 2 ? (
+                    <CheckoutForm
+                        nombreInicial={user.displayName ?? ''}
+                        email={user.email}
+                        onSubmit={handleEnvio}
+                        datosIniciales={datosEnvio}
+                    />
+                ) : (
+                    <PaymentStep
+                        onBack={() => setStep(2)}
+                        onConfirm={handleConfirm}
+                        loading={loading}
+                    />
+                )}
                 <OrderSummary
                     items={cart}
                     subtotal={totalPrice}
                     shipping={shipping}
                     total={totalConEnvio}
+                    totalItems={totalItems}
                 />
             </div>
             {error && <p className='auth-error'>{error}</p>}

@@ -1,14 +1,17 @@
 import { useState } from 'react';
 import './CheckoutForm.css';
+import { HiOutlineArrowRight } from 'react-icons/hi2';
 
-const CheckoutForm = ({ nombreInicial, email, onSubmit, loading }) => {
-    const [datos, setDatos] = useState({
-        nombre: nombreInicial,
-        telefono: '',
-        direccion: '',
-        ciudad: '',
-        codigoPostal: '',
-    });
+const CheckoutForm = ({ nombreInicial, email, onSubmit, datosIniciales }) => {
+    const [datos, setDatos] = useState(
+        datosIniciales ?? {
+            nombre: nombreInicial,
+            telefono: '',
+            direccion: '',
+            ciudad: '',
+            codigoPostal: '',
+        },
+    );
 
     const handleChange = (e) => {
         setDatos({ ...datos, [e.target.name]: e.target.value });
@@ -90,8 +93,11 @@ const CheckoutForm = ({ nombreInicial, email, onSubmit, loading }) => {
                 * Obligatorios. La orden se guarda con tu email: {email}
             </p>
 
-            <button type='submit' className='btn-volver' disabled={loading}>
-                {loading ? 'Generando orden...' : 'Confirmar compra'}
+            <button type='submit' className='btn-circulo'>
+                Continuar al pago
+                <span className='btn-circulo-icono' aria-hidden='true'>
+                    <HiOutlineArrowRight strokeWidth={2} />
+                </span>
             </button>
         </form>
     );

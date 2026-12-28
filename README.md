@@ -15,7 +15,7 @@ Proyecto final del curso de **React JS**. Se construye por etapas (pre-entregas)
 - Carrito global con Context API: agregar, cambiar cantidades, eliminar, vaciar, envío y total. Se guarda en `localStorage`, así no se pierde al recargar ni al iniciar sesión.
 - Registro (con nombre y apellido), inicio y cierre de sesión con **Firebase Authentication**. La sesión se mantiene al recargar la página.
 - Checkout protegido: solo se puede comprar con una sesión iniciada, y con productos en el carrito.
-- Formulario de envío validado y generación de la orden en Firestore, con su ID como confirmación.
+- Checkout en cuatro pasos (Carrito → Envío → Pago → Listo), con formulario de envío validado, elección del método de pago y generación de la orden en Firestore, con su ID como confirmación.
 - Reglas de seguridad de Firestore.
 
 ## Tecnologías
@@ -153,6 +153,7 @@ Un documento por compra, creado con `addDoc`. Ejemplo de estructura:
     "subtotal": 337000,
     "shipping": 0,
     "total": 337000,
+    "paymentMethod": "transferencia",
     "createdAt": "serverTimestamp()"
 }
 ```
@@ -162,6 +163,7 @@ Un documento por compra, creado con `addDoc`. Ejemplo de estructura:
 - **`items`**: solo los datos necesarios de cada producto (ID, nombre, precio unitario y cantidad).
 - **`subtotal`**, **`shipping`** y **`total`**: el envío cuesta $5.000 y es gratis desde $150.000.
 - **`createdAt`**: la fecha la pone el servidor de Firebase con `serverTimestamp()`.
+- **`paymentMethod`**: el método de pago elegido (`transferencia` o `efectivo`).
 
 ### Reglas de seguridad
 
@@ -257,9 +259,11 @@ Todas las actualizaciones son **inmutables**: siempre se crea un array nuevo con
 
 ### Checkout
 
-- **Checkout**: contenedor de la compra. Si el carrito está vacío, redirige a `/cart`. Al confirmar, verifica que haya usuario, productos y datos válidos; arma la orden, la guarda con `createOrder` y **recién después de que se guardó** vacía el carrito y muestra el ID. Si falla, el carrito se conserva y se muestra un mensaje de error.
-- **CheckoutForm**: formulario de envío (nombre y apellido, teléfono, dirección, ciudad y código postal), con un solo estado objeto y el nombre precompletado del usuario.
-- **OrderSummary**: el detalle del pedido, con cada producto, el envío y el total.
+- **Checkout**: contenedor de la compra, en cuatro pasos. Si el carrito está vacío, redirige a `/cart`. Guarda en un estado el paso actual y los datos de envío. Al confirmar, verifica que haya usuario y productos, arma la orden con los datos de envío y el método de pago, la guarda con `createOrder` y **recién después de que se guardó** vacía el carrito y muestra el ID. Si falla, el carrito se conserva y se muestra un mensaje de error.
+- **CheckoutSteps**: indicador de los pasos de la compra (Carrito, Envío, Pago y Listo), con el paso actual resaltado.
+- **CheckoutForm**: formulario de envío (nombre y apellido, teléfono, dirección, ciudad y código postal), con un solo estado objeto y el nombre precompletado del usuario. Si el usuario vuelve desde el pago, conserva los datos que había completado.
+- **PaymentStep**: elección del método de pago (transferencia bancaria o efectivo al recibir), con botones para volver al envío o confirmar la compra.
+- **OrderSummary**: el detalle del pedido, con cada producto, el envío, el total y la cantidad de unidades.
 
 ### Otras vistas
 
