@@ -32,12 +32,12 @@ const Hero = () => {
                 <span className='hero-temporada'>{TEXTO_TEMPORADA}</span>
                 <h1 className='hero-titulo'>{TITULO_HERO}</h1>
                 <div className='hero-acciones'>
-                    <a href='#coleccion' className='btn-circulo btn-claro'>
+                    <Link to='/coleccion' className='btn-circulo btn-claro'>
                         Ver colección
                         <span className='btn-circulo-icono' aria-hidden='true'>
                             <HiOutlineArrowRight strokeWidth={2} />
                         </span>
-                    </a>
+                    </Link>
                     {productHero && (
                         <Link
                             className='hero-destacado'

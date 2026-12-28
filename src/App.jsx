@@ -21,10 +21,12 @@ function App() {
                     <Routes>
                         <Route path='/' element={<Home />} />
                         <Route
+                            path='/coleccion'
+                            element={<ItemListContainer />}
+                        />
+                        <Route
                             path='/category/:id'
-                            element={
-                                <ItemListContainer greeting='Bienvenida a monocromo: el gris también es un color' />
-                            }
+                            element={<ItemListContainer />}
                         />
                         <Route
                             path='/item/:id'

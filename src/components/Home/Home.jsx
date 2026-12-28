@@ -5,7 +5,7 @@ const Home = () => {
     return (
         <>
             <Hero />
-            <ItemListContainer />
+            <ItemListContainer vistaPrevia />
         </>
     );
 };
