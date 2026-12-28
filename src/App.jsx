@@ -11,6 +11,7 @@ import Register from './components/Register/Register';
 import Checkout from './components/Checkout/Checkout';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import Home from './components/Home/Home';
+import Footer from './components/Footer/Footer';
 function App() {
     return (
         <BrowserRouter>
@@ -42,6 +43,7 @@ function App() {
                         />
                         <Route path='*' element={<NotFound />} />
                     </Routes>
+                    <Footer />
                 </CartProvider>
             </AuthProvider>
         </BrowserRouter>
