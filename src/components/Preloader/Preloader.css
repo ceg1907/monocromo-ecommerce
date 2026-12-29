@@ -1,0 +1,96 @@
+@property --preloader-n {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+}
+
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px clamp(20px, 4vw, 40px);
+    background-color: #121212;
+    color: #f1f1ef;
+    pointer-events: none;
+    animation: preloader-telon 3s cubic-bezier(0.7, 0, 0.2, 1) 0.2s forwards;
+}
+
+@keyframes preloader-telon {
+    0%,
+    80% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-101%);
+    }
+}
+
+.preloader-logo {
+    font-size: 22px;
+    font-weight: 800;
+    font-stretch: 75%;
+    letter-spacing: -0.04em;
+}
+
+.preloader-logo span {
+    font-family: var(--fuente-destacada);
+    font-style: italic;
+    font-weight: normal;
+    font-size: 26px;
+}
+
+.preloader-carga {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.preloader-texto {
+    font-size: 14px;
+    color: #a6a6a1;
+}
+
+.preloader-numero {
+    font-size: clamp(96px, 16vw, 200px);
+    font-weight: 700;
+    font-stretch: 75%;
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    counter-reset: numero var(--preloader-n);
+    animation: preloader-cuenta 2.2s cubic-bezier(0.3, 0, 0.2, 1) 0.2s forwards;
+}
+
+.preloader-numero::after {
+    content: counter(numero) '%';
+}
+
+@keyframes preloader-cuenta {
+    to {
+        --preloader-n: 100;
+    }
+}
+
+.preloader-barra {
+    height: 1px;
+    background-color: #f1f1ef;
+    transform-origin: left;
+    animation: preloader-llena 2.2s cubic-bezier(0.3, 0, 0.2, 1) 0.2s both;
+}
+
+@keyframes preloader-llena {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .preloader {
+        display: none;
+    }
+}

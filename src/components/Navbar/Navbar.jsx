@@ -1,13 +1,25 @@
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import {
+    HiOutlineBars2,
+    HiOutlineChevronDown,
+    HiOutlineXMark,
+} from 'react-icons/hi2';
 import './Navbar.css';
 import CartWidget from '../CartWidget/CartWidget';
 import UserMenu from '../UserMenu/UserMenu';
 import { useState } from 'react';
-import { HiOutlineBars2, HiOutlineXMark } from 'react-icons/hi2';
 import { categorias } from '../../data/categorias';
 
 function Navbar() {
     const [menuAbierto, setMenuAbierto] = useState(false);
+    const [categoriasAbiertas, setCategoriasAbiertas] = useState(false);
+    const { pathname } = useLocation();
+    const enCategoria = pathname.startsWith('/category');
+
+    const cerrarTodo = () => {
+        setMenuAbierto(false);
+        setCategoriasAbiertas(false);
+    };
     return (
         <header className='box-header'>
             <button
@@ -26,16 +38,52 @@ function Navbar() {
                 id='navbar-menu'
                 className={`navbar-menu ${menuAbierto ? 'abierto' : ''}`}>
                 <ul>
-                    {categorias.map((categoria) => (
-                        <li key={categoria}>
-                            <NavLink
-                                to={`/category/${categoria}`}
-                                className='indice-header'
-                                onClick={() => setMenuAbierto(false)}>
-                                {categoria}
-                            </NavLink>
-                        </li>
-                    ))}
+                    <li>
+                        <NavLink
+                            to='/coleccion'
+                            className='indice-header'
+                            onClick={cerrarTodo}>
+                            Productos
+                        </NavLink>
+                    </li>
+                    <li
+                        className={`navbar-categorias ${categoriasAbiertas ? 'abierto' : ''}`}
+                        onMouseLeave={() => setCategoriasAbiertas(false)}>
+                        <button
+                            type='button'
+                            className={`indice-header navbar-categorias-boton ${enCategoria ? 'active' : ''}`}
+                            aria-expanded={categoriasAbiertas}
+                            aria-controls='navbar-submenu'
+                            onClick={() =>
+                                setCategoriasAbiertas(!categoriasAbiertas)
+                            }>
+                            Categorías
+                            <HiOutlineChevronDown
+                                strokeWidth={2}
+                                aria-hidden='true'
+                            />
+                        </button>
+                        <ul id='navbar-submenu' className='navbar-submenu'>
+                            {categorias.map((categoria) => (
+                                <li key={categoria}>
+                                    <NavLink
+                                        to={`/category/${categoria}`}
+                                        className='navbar-submenu-link'
+                                        onClick={cerrarTodo}>
+                                        {categoria}
+                                    </NavLink>
+                                </li>
+                            ))}
+                        </ul>
+                    </li>
+                    <li>
+                        <NavLink
+                            to='/looks'
+                            className='indice-header'
+                            onClick={cerrarTodo}>
+                            Looks
+                        </NavLink>
+                    </li>
                 </ul>
             </nav>
             <div className='navbar-acciones'>

@@ -3,7 +3,7 @@ import './Footer.css';
 
 const Footer = () => {
     return (
-        <footer className='footer'>
+        <footer className='footer reveal'>
             <div className='footer-columnas'>
                 <p className='footer-frase'>
                     Vestir en <span>escala de grises.</span>

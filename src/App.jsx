@@ -14,11 +14,15 @@ import Home from './components/Home/Home';
 import Footer from './components/Footer/Footer';
 import LookDetail from './components/LookDetail/LookDetail';
 import Toast from './components/Toast/Toast';
+import LooksStrip from './components/LooksStrip/LooksStrip';
+import Preloader from './components/Preloader/Preloader';
+import RevealOnScroll from './components/RevealOnScroll/RevealOnScroll';
 function App() {
     return (
         <BrowserRouter>
             <AuthProvider>
                 <CartProvider>
+                    <Preloader />
                     <Navbar />
                     <Routes>
                         <Route path='/' element={<Home />} />
@@ -34,6 +38,7 @@ function App() {
                             path='/item/:id'
                             element={<ItemDetailContainer />}
                         />
+                        <Route path='/looks' element={<LooksStrip />} />
                         <Route path='/look/:id' element={<LookDetail />} />
                         <Route path='/cart' element={<Cart />} />
                         <Route path='/login' element={<Login />} />
@@ -50,6 +55,7 @@ function App() {
                     </Routes>
                     <Footer />
                     <Toast />
+                    <RevealOnScroll />
                 </CartProvider>
             </AuthProvider>
         </BrowserRouter>

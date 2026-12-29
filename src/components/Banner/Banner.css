@@ -66,6 +66,36 @@
     font-weight: normal;
 }
 
+/* ANIMACIONES */
+.banner.reveal {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(10% 8% round 40px);
+    transition: clip-path 1.4s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.banner.reveal.visible {
+    clip-path: inset(0 round 32px);
+}
+
+.banner.reveal .banner-img {
+    transform: scale(1.2);
+    transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.banner.reveal.visible .banner-img {
+    transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner.reveal,
+    .banner.reveal .banner-img {
+        clip-path: none;
+        transform: none;
+        transition: none;
+    }
+}
+
 @media (max-width: 576px) {
     .banner {
         height: 520px;
