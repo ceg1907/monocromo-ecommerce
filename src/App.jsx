@@ -12,6 +12,8 @@ import Checkout from './components/Checkout/Checkout';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import Home from './components/Home/Home';
 import Footer from './components/Footer/Footer';
+import LookDetail from './components/LookDetail/LookDetail';
+import Toast from './components/Toast/Toast';
 function App() {
     return (
         <BrowserRouter>
@@ -32,6 +34,7 @@ function App() {
                             path='/item/:id'
                             element={<ItemDetailContainer />}
                         />
+                        <Route path='/look/:id' element={<LookDetail />} />
                         <Route path='/cart' element={<Cart />} />
                         <Route path='/login' element={<Login />} />
                         <Route path='/register' element={<Register />} />
@@ -46,6 +49,7 @@ function App() {
                         <Route path='*' element={<NotFound />} />
                     </Routes>
                     <Footer />
+                    <Toast />
                 </CartProvider>
             </AuthProvider>
         </BrowserRouter>
