@@ -12,8 +12,10 @@ const app = initializeApp({
 
 const db = getFirestore(app);
 
+const archivo = process.argv[2] ?? 'products.json';
+
 const products = JSON.parse(
-    await readFile(new URL('./data/products.json', import.meta.url), 'utf-8'),
+    await readFile(new URL(`./data/${archivo}`, import.meta.url), 'utf-8'),
 );
 
 const batch = writeBatch(db);

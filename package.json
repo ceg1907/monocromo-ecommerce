@@ -6,6 +6,7 @@
     "scripts": {
         "dev": "vite",
         "seed": "node --env-file=.env scripts/seedProducts.js",
+        "seed:nuevos": "node --env-file=.env scripts/seedProducts.js products-nuevos.json",
         "build": "vite build",
         "lint": "eslint .",
         "preview": "vite preview"
