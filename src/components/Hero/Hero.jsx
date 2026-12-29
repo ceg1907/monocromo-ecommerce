@@ -12,6 +12,9 @@ import { getProductById } from '../../services/productsService';
 
 const Hero = () => {
     const [productHero, setProductHero] = useState(null);
+    const [conTelon] = useState(
+        () => !document.documentElement.dataset.cargado,
+    );
 
     useEffect(() => {
         const getProduct = async () => {
@@ -26,7 +29,7 @@ const Hero = () => {
     }, []);
 
     return (
-        <section className='hero'>
+        <section className={`hero ${conTelon ? 'hero-con-telon' : ''}`}>
             <img src={IMG_HERO} alt='' className='hero-img' />
             <div className='hero-contenido'>
                 <span className='hero-temporada'>{TEXTO_TEMPORADA}</span>

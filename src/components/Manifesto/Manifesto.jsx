@@ -3,7 +3,7 @@ import './Manifesto.css';
 const Manifesto = () => {
     return (
         <section className='manifiesto'>
-            <p className='manifiesto-texto'>
+            <p className='manifiesto-texto reveal'>
                 Pocas prendas,
                 <span className='manifiesto-serif'> bien hechas, </span>
                 <img

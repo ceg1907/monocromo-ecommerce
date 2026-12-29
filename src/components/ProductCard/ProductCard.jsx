@@ -3,7 +3,7 @@ import './ProductCard.css';
 
 const ProductCard = ({ item }) => {
     return (
-        <article className='product-card'>
+        <article className='product-card reveal'>
             <Link to={`/item/${item.id}`} className='card-link'>
                 <img src={item.img} alt={item.name} className='img-card' />
                 <div className='box-description-item'>

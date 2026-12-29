@@ -8,7 +8,7 @@ const cualidades = [
 
 const Banner = () => {
     return (
-        <section className='banner' aria-labelledby='banner-titulo'>
+        <section className='banner reveal' aria-labelledby='banner-titulo'>
             <img src='/img/banner.jpg' alt='' className='banner-img' />
             <div className='banner-contenido'>
                 <ul className='banner-cualidades'>

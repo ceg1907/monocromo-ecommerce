@@ -125,6 +125,73 @@
     font-style: italic;
     font-size: 20px;
 }
+/* ANIMACIONES */
+@keyframes hero-sube {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.hero-temporada,
+.hero-titulo,
+.hero-acciones {
+    animation: hero-sube 1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+.hero-temporada {
+    animation-delay: 0.1s;
+}
+
+.hero-titulo {
+    animation-delay: 0.25s;
+}
+
+.hero-acciones {
+    animation-delay: 0.4s;
+}
+
+.hero-con-telon .hero-temporada {
+    animation-delay: 2.8s;
+}
+
+.hero-con-telon .hero-titulo {
+    animation-delay: 2.95s;
+}
+
+.hero-con-telon .hero-acciones {
+    animation-delay: 3.1s;
+}
+
+@keyframes hero-zoom {
+    from {
+        transform: scale(1.12);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@supports (animation-timeline: scroll()) {
+    .hero-img {
+        animation: hero-zoom linear both;
+        animation-timeline: scroll();
+        animation-range: 0 600px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-temporada,
+    .hero-titulo,
+    .hero-acciones,
+    .hero-img {
+        animation: none;
+    }
+}
 
 @media (max-width: 576px) {
     .hero {

@@ -19,7 +19,7 @@ const LooksStrip = () => {
                     <Link
                         key={look.id}
                         to={`/look/${look.id}`}
-                        className='look-tile'>
+                        className='look-tile reveal'>
                         <img
                             src={look.img}
                             alt={look.nombre}
