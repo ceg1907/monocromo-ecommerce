@@ -1,6 +1,12 @@
 /* eslint-disable react-refresh/only-export-components */
 
-import { createContext, useContext, useState, useEffect } from 'react';
+import {
+    createContext,
+    useContext,
+    useState,
+    useEffect,
+    useCallback,
+} from 'react';
 
 const COSTO_ENVIO = 5000;
 const ENVIO_GRATIS_DESDE = 150000;
@@ -18,6 +24,7 @@ export function CartProvider({ children }) {
             return [];
         }
     });
+    const [aviso, setAviso] = useState(null);
     useEffect(() => {
         localStorage.setItem('localCart', JSON.stringify(cart));
     }, [cart]);
@@ -40,6 +47,10 @@ export function CartProvider({ children }) {
             }
             return [...prev, { ...item, quantity }];
         });
+        setAviso({
+            texto: 'Se agregó al carrito correctamente',
+            id: Date.now(),
+        });
     };
 
     const removeItem = (id) => {
@@ -55,6 +66,9 @@ export function CartProvider({ children }) {
     const clear = () => {
         setCart([]);
     };
+    const cerrarAviso = useCallback(() => {
+        setAviso(null);
+    }, []);
 
     const isInCart = (id) => {
         return cart.some((p) => p.id === id);
@@ -78,6 +92,8 @@ export function CartProvider({ children }) {
                 shipping,
                 totalConEnvio,
                 updateQuantity,
+                aviso,
+                cerrarAviso,
             }}>
             {children}
         </CartContext.Provider>

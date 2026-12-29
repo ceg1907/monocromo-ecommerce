@@ -1,0 +1,90 @@
+[
+    {
+        "name": "Tapado negro oversize",
+        "price": 198000,
+        "category": "abrigos",
+        "img": "/img/tapado-negro.jpg",
+        "stock": 5,
+        "description": "Tapado de paño de lana con hombros caídos y largo debajo de la rodilla. Calce amplio para usar sobre tejidos gruesos."
+    },
+    {
+        "name": "Polera gris de punto fino",
+        "price": 62000,
+        "category": "tejidos",
+        "img": "/img/polera-gris.jpg",
+        "stock": 10,
+        "description": "Polera de punto fino con cuello alto y calce al cuerpo. Suave, liviana e ideal para usar debajo de un abrigo."
+    },
+    {
+        "name": "Pantalón wide leg gris",
+        "price": 71000,
+        "category": "pantalones",
+        "img": "/img/pantalon-wide-gris.jpg",
+        "stock": 6,
+        "description": "Pantalón de pierna ancha en gris oscuro, tiro alto y caída recta hasta el piso."
+    },
+    {
+        "name": "Saco cruzado azul noche",
+        "price": 165000,
+        "category": "abrigos",
+        "img": "/img/saco-cruzado.jpg",
+        "stock": 4,
+        "description": "Saco de doble botonadura en azul noche, solapa en punta y hombros estructurados."
+    },
+    {
+        "name": "Camisa blanca de vestir",
+        "price": 49000,
+        "category": "camisas",
+        "img": "/img/camisa-vestir.jpg",
+        "stock": 14,
+        "description": "Camisa de algodón con cuello clásico y puños con botón. Va con traje o sola con un pantalón de vestir."
+    },
+    {
+        "name": "Pantalón de vestir",
+        "price": 76000,
+        "category": "pantalones",
+        "img": "/img/pantalon-vestir.jpg",
+        "stock": 7,
+        "description": "Pantalón de traje en azul noche, corte recto y pinzas suaves. Combina con el saco cruzado."
+    },
+    {
+        "name": "Blusa blanca holgada",
+        "price": 54000,
+        "category": "camisas",
+        "img": "/img/blusa-blanca.jpg",
+        "stock": 9,
+        "description": "Blusa fluida de mangas amplias con puño, botones al frente y caída suelta."
+    },
+    {
+        "name": "Pantalón tiro alto crudo",
+        "price": 66000,
+        "category": "pantalones",
+        "img": "/img/pantalon-tiro-alto.jpg",
+        "stock": 3,
+        "description": "Pantalón de tiro alto en color crudo con pinzas y pierna recta. Fresco y fácil de combinar."
+    },
+    {
+        "name": "Tapado largo crudo",
+        "price": 189000,
+        "category": "abrigos",
+        "img": "/img/tapado-crudo.jpg",
+        "stock": 4,
+        "description": "Tapado largo en paño color crudo, solapa ancha y bolsillos laterales. Un clásico de temporada."
+    },
+    {
+        "name": "Bufanda escocesa",
+        "price": 34000,
+        "category": "accesorios",
+        "img": "/img/bufanda-escocesa.jpg",
+        "stock": 12,
+        "description": "Bufanda amplia de tejido escocés en grises, con flecos cortos en las puntas."
+    },
+    {
+        "name": "Falda corta pied de poule",
+        "price": 48000,
+        "category": "faldas",
+        "img": "/img/falda-pied-de-poule.jpg",
+        "stock": 8,
+        "description": "Falda corta de tiro alto con estampa pied de poule y volado en el ruedo."
+    }
+]

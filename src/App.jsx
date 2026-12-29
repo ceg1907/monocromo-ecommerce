@@ -10,6 +10,10 @@ import Login from './components/Login/Login';
 import Register from './components/Register/Register';
 import Checkout from './components/Checkout/Checkout';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
+import Home from './components/Home/Home';
+import Footer from './components/Footer/Footer';
+import LookDetail from './components/LookDetail/LookDetail';
+import Toast from './components/Toast/Toast';
 function App() {
     return (
         <BrowserRouter>
@@ -17,22 +21,20 @@ function App() {
                 <CartProvider>
                     <Navbar />
                     <Routes>
+                        <Route path='/' element={<Home />} />
                         <Route
-                            path='/'
-                            element={
-                                <ItemListContainer greeting='Bienvenida a monocromo: el gris también es un color' />
-                            }
+                            path='/coleccion'
+                            element={<ItemListContainer />}
                         />
                         <Route
                             path='/category/:id'
-                            element={
-                                <ItemListContainer greeting='Bienvenida a monocromo: el gris también es un color' />
-                            }
+                            element={<ItemListContainer />}
                         />
                         <Route
                             path='/item/:id'
                             element={<ItemDetailContainer />}
                         />
+                        <Route path='/look/:id' element={<LookDetail />} />
                         <Route path='/cart' element={<Cart />} />
                         <Route path='/login' element={<Login />} />
                         <Route path='/register' element={<Register />} />
@@ -46,6 +48,8 @@ function App() {
                         />
                         <Route path='*' element={<NotFound />} />
                     </Routes>
+                    <Footer />
+                    <Toast />
                 </CartProvider>
             </AuthProvider>
         </BrowserRouter>

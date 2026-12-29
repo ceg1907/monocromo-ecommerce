@@ -4,14 +4,7 @@ import CartWidget from '../CartWidget/CartWidget';
 import UserMenu from '../UserMenu/UserMenu';
 import { useState } from 'react';
 import { HiOutlineBars2, HiOutlineXMark } from 'react-icons/hi2';
-
-const categorias = [
-    'abrigos',
-    'tejidos',
-    'camisas',
-    'pantalones',
-    'accesorios',
-];
+import { categorias } from '../../data/categorias';
 
 function Navbar() {
     const [menuAbierto, setMenuAbierto] = useState(false);
