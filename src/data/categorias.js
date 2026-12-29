@@ -4,6 +4,7 @@ export const categorias = [
     'camisas',
     'pantalones',
     'accesorios',
+    'faldas',
 ];
 
 export const categoriasDestacadas = [

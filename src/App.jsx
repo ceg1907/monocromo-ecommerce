@@ -14,6 +14,7 @@ import Home from './components/Home/Home';
 import Footer from './components/Footer/Footer';
 import LookDetail from './components/LookDetail/LookDetail';
 import Toast from './components/Toast/Toast';
+import LooksStrip from './components/LooksStrip/LooksStrip';
 function App() {
     return (
         <BrowserRouter>
@@ -34,6 +35,7 @@ function App() {
                             path='/item/:id'
                             element={<ItemDetailContainer />}
                         />
+                        <Route path='/looks' element={<LooksStrip />} />
                         <Route path='/look/:id' element={<LookDetail />} />
                         <Route path='/cart' element={<Cart />} />
                         <Route path='/login' element={<Login />} />

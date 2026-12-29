@@ -68,6 +68,82 @@
 .navbar-toggle {
     display: none;
 }
+/* DESPLEGABLE DE CATEGORÍAS */
+.navbar-categorias {
+    position: relative;
+}
+
+.navbar-categorias-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: transparent;
+    font: inherit;
+    color: var(--color-texto);
+    cursor: pointer;
+}
+
+.navbar-categorias-boton svg {
+    transition: transform 0.25s ease;
+}
+
+.navbar-categorias.abierto .navbar-categorias-boton svg {
+    transform: rotate(180deg);
+}
+
+.box-header .navbar-submenu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    z-index: 30;
+    min-width: 200px;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    border-radius: 24px;
+    background-color: var(--color-superficie);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    transform: translateX(-50%);
+}
+
+.box-header .navbar-submenu::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 0;
+    right: 0;
+    height: 12px;
+}
+
+.navbar-categorias.abierto .navbar-submenu {
+    display: flex;
+}
+
+@media (min-width: 961px) {
+    .navbar-categorias:hover .navbar-submenu,
+    .navbar-categorias:focus-within .navbar-submenu {
+        display: flex;
+    }
+
+    .navbar-categorias:hover .navbar-categorias-boton svg {
+        transform: rotate(180deg);
+    }
+}
+
+.navbar-submenu-link {
+    display: block;
+    padding: 10px 16px;
+    border-radius: 16px;
+    text-transform: capitalize;
+    transition: background-color 0.2s ease;
+}
+
+.navbar-submenu-link:hover,
+.navbar-submenu-link.active {
+    background-color: var(--color-fondo-suave);
+}
 
 /* CELULAR Y TABLET */
 @media (max-width: 960px) {
@@ -126,6 +202,24 @@
     }
 
     .box-header .user-datos {
+        display: none;
+    }
+    .navbar-categorias-boton {
+        width: 100%;
+        justify-content: space-between;
+        padding: 14px 18px;
+        font-size: 17px;
+    }
+
+    .box-header .navbar-submenu {
+        position: static;
+        min-width: 0;
+        padding: 0 0 8px 16px;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .box-header .navbar-submenu::before {
         display: none;
     }
 }
