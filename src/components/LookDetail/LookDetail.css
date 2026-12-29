@@ -1,0 +1,77 @@
+.look-detalle {
+    max-width: 1360px;
+    margin: 32px auto 0;
+    margin-inline: max(16px, calc((100% - 1360px) / 2));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+}
+
+.look-detalle-img {
+    position: sticky;
+    top: 100px;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 32px;
+}
+
+.look-detalle-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.look-detalle-numero {
+    font-size: 14px;
+    color: #5a5a56;
+}
+
+.look-detalle-titulo {
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 700;
+    font-stretch: 75%;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+}
+
+.look-detalle-bajada {
+    max-width: 420px;
+    color: #3a3a37;
+}
+
+.look-detalle-prendas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+    margin-top: 16px;
+}
+
+.look-detalle-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 20px;
+    border-top: 1px solid #cfcfca;
+}
+
+.look-detalle-precio {
+    font-family: var(--fuente-destacada);
+    font-style: italic;
+    font-size: 32px;
+}
+.look-detalle-info .btn-circulo {
+    align-self: flex-start;
+}
+
+@media (max-width: 768px) {
+    .look-detalle {
+        grid-template-columns: 1fr;
+    }
+
+    .look-detalle-img {
+        position: static;
+        aspect-ratio: 4 / 5;
+    }
+}
