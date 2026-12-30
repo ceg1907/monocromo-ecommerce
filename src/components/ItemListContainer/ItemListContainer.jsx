@@ -34,14 +34,14 @@ function ItemListContainer({ vistaPrevia }) {
 
     if (loading) {
         return (
-            <main className='box-main'>
+            <main className='box-main box-cargando'>
                 <p>Cargando productos...</p>
             </main>
         );
     }
     if (error) {
         return (
-            <main className='box-main'>
+            <main className='box-main box-cargando'>
                 <p>Ha ocurrido un error, intentá más tarde.</p>
             </main>
         );
@@ -52,7 +52,7 @@ function ItemListContainer({ vistaPrevia }) {
         : items;
 
     return (
-        <main className='box-main box-cargando'>
+        <main className='box-main'>
             <div className='coleccion-encabezado'>
                 <h2 className='coleccion-titulo'>
                     La <span>colección</span>

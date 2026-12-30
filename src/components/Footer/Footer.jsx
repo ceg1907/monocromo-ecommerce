@@ -11,7 +11,8 @@ const Footer = () => {
 
                 <div className='footer-columna'>
                     <span className='footer-titulo'>Tienda</span>
-                    <Link to='/'>Catálogo</Link>
+                    <Link to='/coleccion'>Catálogo</Link>
+                    <Link to='/looks'>Looks</Link>
                     <Link to='/cart'>Carrito</Link>
                     <Link to='/login'>Mi cuenta</Link>
                 </div>

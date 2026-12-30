@@ -190,5 +190,5 @@ html:not([data-cargado]) .reveal.visible {
 }
 
 .box-cargando {
-    min-height: 80vh;
+    min-height: 100vh;
 }
