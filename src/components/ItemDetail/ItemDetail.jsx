@@ -25,10 +25,18 @@ const ItemDetail = ({ product }) => {
                     $ {product.price.toLocaleString('es-AR')}
                 </p>
                 <p className='detail-description'>{product.description}</p>
-                <ItemCount stock={product.stock} onAdd={handleAdd} />
-                <p className='detail-stock'>
-                    Stock disponible: {product.stock} unidades
-                </p>
+                {product.stock > 0 ? (
+                    <>
+                        <ItemCount stock={product.stock} onAdd={handleAdd} />
+                        <p className='detail-stock'>
+                            Stock disponible: {product.stock} unidades
+                        </p>
+                    </>
+                ) : (
+                    <p className='detail-sin-stock'>
+                        Este producto no tiene stock por ahora.
+                    </p>
+                )}
             </div>
         </article>
     );
