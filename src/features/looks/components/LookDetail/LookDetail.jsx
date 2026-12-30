@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { looks } from '../../data/looks';
 import { getProductById } from '../../../products/services/productsService';
 import ProductCard from '../../../products/components/ProductCard/ProductCard';
