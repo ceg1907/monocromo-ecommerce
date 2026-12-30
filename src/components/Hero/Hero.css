@@ -166,6 +166,13 @@
 .hero-con-telon .hero-acciones {
     animation-delay: 3.1s;
 }
+.hero-destacado {
+    animation: hero-sube 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) 0.15s both;
+}
+
+.hero-con-telon .hero-destacado {
+    animation-delay: 3.25s;
+}
 
 @keyframes hero-zoom {
     from {
@@ -188,6 +195,7 @@
     .hero-temporada,
     .hero-titulo,
     .hero-acciones,
+    .hero-destacado,
     .hero-img {
         animation: none;
     }
@@ -197,5 +205,9 @@
     .hero {
         min-height: 560px;
         border-radius: 28px;
+    }
+    .hero-acciones {
+        min-height: 180px;
+        align-content: flex-start;
     }
 }
