@@ -92,7 +92,7 @@ La conexión está centralizada en `src/firebase/config.js`, que inicializa Fire
 - **`db`**: la instancia de Cloud Firestore.
 - **`auth`**: la instancia de Firebase Authentication.
 
-La lógica que habla con Firebase está separada de los componentes, en `src/services/`:
+La lógica que habla con Firebase está separada de los componentes, en la carpeta `services/` de cada sección:
 
 | Archivo              | Funciones                                                                                                            |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -199,7 +199,7 @@ La aplicación usa **React Router** (`react-router-dom`). En `App.jsx`, `Browser
 
 ### `AuthContext`
 
-En `src/context/AuthContext.jsx`. Envuelve toda la app (por fuera del `CartProvider`) y comparte:
+En `src/features/auth/context/AuthContext.jsx`. Envuelve toda la app (por fuera del `CartProvider`) y comparte:
 
 | Nombre     | Qué es                                                                                          |
 | ---------- | ----------------------------------------------------------------------------------------------- |
@@ -213,7 +213,7 @@ Un `useEffect` usa **`onAuthStateChanged`** para escuchar los cambios de sesión
 
 ### `CartContext`
 
-En `src/context/CartContext.jsx`. Comparte el estado `cart` (un array de productos con su `quantity`) y:
+En `src/features/cart/context/CartContext.jsx`. Comparte el estado `cart` (un array de productos con su `quantity`) y:
 
 | Nombre                         | Qué hace                                                                                                    |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------- |
@@ -254,7 +254,7 @@ Todas las actualizaciones son **inmutables**: siempre se crea un array nuevo con
 ### Usuarios
 
 - **AuthForm**: formulario reutilizable de email y contraseña (y nombre y apellido en el registro, con la prop `conNombre`). Muestra los errores y el estado de carga.
-- **Login** y **Register**: usan `AuthForm`, llaman a `login` o `register` del contexto, traducen los errores de Firebase al español (`src/utils/authErrors.js`) y redirigen a la página de origen.
+- **Login** y **Register**: usan `AuthForm`, llaman a `login` o `register` del contexto, traducen los errores de Firebase al español (`src/features/auth/utils/authErrors.js`) y redirigen a la página de origen.
 - **ProtectedRoute**: protege las rutas privadas (ver [Ruta protegida](#ruta-protegida)).
 
 ### Checkout
@@ -276,18 +276,23 @@ Todas las actualizaciones son **inmutables**: siempre se crea un array nuevo con
 │   ├── data/products.json   # Productos para cargar en Firestore
 │   └── seedProducts.js      # Script de carga inicial (npm run seed)
 ├── src/
-│   ├── components/          # Un componente por carpeta, con su CSS
-│   ├── context/
-│   │   ├── AuthContext.jsx  # Usuario, sesión, registro, login y logout
-│   │   └── CartContext.jsx  # Carrito, totales y envío
+│   ├── components/          # Piezas compartidas: Navbar, Footer, Toast, Preloader,
+│   │                        # ScrollToTop, RevealOnScroll, Cargando, EstadoVacio, MensajeError
+│   ├── features/            # Una carpeta por sección, con sus componentes, contexto y servicios
+│   │   ├── auth/            # AuthForm, Login, Register, UserMenu, ProtectedRoute,
+│   │   │                    # AuthContext, authService y authErrors
+│   │   ├── cart/            # Cart, CartItem, CartSummary, CartWidget y CartContext
+│   │   ├── checkout/        # Checkout, CheckoutForm, CheckoutSteps, PaymentStep,
+│   │   │                    # OrderSummary y orderService
+│   │   ├── home/            # Hero, Manifesto, CategoryGrid, Banner y heroContent
+│   │   ├── looks/           # LooksStrip, LookDetail y looks.js
+│   │   └── products/        # ItemListContainer, ItemList, ProductCard, ProductSkeleton,
+│   │                        # ItemDetailContainer, ItemDetail, ItemCount y productsService
+│   ├── pages/               # Home y NotFound
+│   ├── data/
+│   │   └── categorias.js    # Categorías que usan el menú, los filtros y la grilla
 │   ├── firebase/
 │   │   └── config.js        # Inicialización de Firebase: db y auth
-│   ├── services/
-│   │   ├── authService.js
-│   │   ├── orderService.js
-│   │   └── productsService.js
-│   ├── utils/
-│   │   └── authErrors.js    # Traducción de los errores de Firebase Auth
 │   ├── App.jsx              # Providers y rutas
 │   ├── main.jsx             # Punto de entrada: Bootstrap, estilos globales y tipografías
 │   └── index.css            # Estilos globales, reset y variables de color
