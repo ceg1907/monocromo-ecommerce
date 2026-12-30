@@ -40,7 +40,14 @@ function App() {
                             path='/item/:id'
                             element={<ItemDetailContainer />}
                         />
-                        <Route path='/looks' element={<LooksStrip />} />
+                        <Route
+                            path='/looks'
+                            element={
+                                <main>
+                                    <LooksStrip />
+                                </main>
+                            }
+                        />
                         <Route path='/look/:id' element={<LookDetail />} />
                         <Route path='/cart' element={<Cart />} />
                         <Route path='/login' element={<Login />} />

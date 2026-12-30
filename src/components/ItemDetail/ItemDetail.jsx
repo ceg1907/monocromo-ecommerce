@@ -22,7 +22,7 @@ const ItemDetail = ({ product }) => {
                 <span className='detail-category'>{product.category}</span>
                 <h2 className='detail-title'>{product.name}</h2>
                 <p className='detail-price'>
-                    $ {product.price.toLocaleString('es-AR')}
+                    ${product.price.toLocaleString('es-AR')}
                 </p>
                 <p className='detail-description'>{product.description}</p>
                 {product.stock > 0 ? (
