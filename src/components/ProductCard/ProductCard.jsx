@@ -9,10 +9,18 @@ const ProductCard = ({ item }) => {
               ? 'Últimas unidades'
               : null;
     return (
-        <article className='product-card reveal'>
+        <article
+            className={`product-card reveal ${item.stock === 0 ? 'product-card-agotado' : ''}`}>
             <Link to={`/item/${item.id}`} className='card-link'>
-                {etiqueta && <span className='card-etiqueta'>{etiqueta}</span>}
-                <img src={item.img} alt={item.name} className='img-card' />
+                <div className='card-imagen'>
+                    {etiqueta && (
+                        <span className='card-etiqueta'>{etiqueta}</span>
+                    )}
+                    <img src={item.img} alt={item.name} className='img-card' />
+                    <span className='card-ver' aria-hidden='true'>
+                        Ver detalle
+                    </span>
+                </div>
                 <div className='box-description-item'>
                     <p className='text-category'>{item.category}</p>
 
