@@ -28,7 +28,7 @@ const ItemDetailContainer = () => {
 
     if (loading) {
         return (
-            <main className='box-main'>
+            <main className='box-main box-cargando'>
                 <p>Cargando producto...</p>
             </main>
         );
@@ -38,7 +38,7 @@ const ItemDetailContainer = () => {
             <main className='box-main'>
                 <h1>Producto no encontrado</h1>
                 <p>El producto que buscás no existe o ya no está disponible.</p>
-                <Link to='/' className='btn-volver'>
+                <Link to='/coleccion' className='btn-volver'>
                     Volver al catálogo
                 </Link>
             </main>
