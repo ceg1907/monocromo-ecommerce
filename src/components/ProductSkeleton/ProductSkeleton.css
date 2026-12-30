@@ -1,0 +1,42 @@
+.skeleton-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.skeleton-bloque {
+    border-radius: 12px;
+    background: linear-gradient(90deg, #e4e4e0 25%, #efefec 50%, #e4e4e0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-brillo 1.4s ease-in-out infinite;
+}
+
+.skeleton-img {
+    aspect-ratio: 3 / 4;
+    border-radius: 22px;
+}
+
+.skeleton-linea {
+    width: 70%;
+    height: 16px;
+}
+
+.skeleton-linea-corta {
+    width: 40%;
+    height: 12px;
+}
+
+@keyframes skeleton-brillo {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-bloque {
+        animation: none;
+    }
+}
