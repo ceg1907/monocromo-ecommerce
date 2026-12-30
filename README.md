@@ -2,21 +2,38 @@
 
 E-commerce de indumentaria en escala de grises: prendas atemporales en blanco, negro y todos los tonos del medio.
 
-Proyecto final del curso de **React JS**. Se construye por etapas (pre-entregas) hasta llegar a una tienda completa con catálogo, carrito, inicio de sesión y generación de órdenes.
+🔗 **Demo:** [monocromo-ecommerce.vercel.app](https://monocromo-ecommerce.vercel.app)
+
+Proyecto final del curso de **React JS**. Se construyó por etapas (pre-entregas) hasta llegar a una tienda completa con catálogo, carrito, inicio de sesión y generación de órdenes, publicada en Vercel.
 
 ## Estado del proyecto
 
-🚧 En desarrollo. Pre-entrega 7: integración con Firebase (Cloud Firestore y Authentication).
+✅ Terminado. Entrega final publicada en [Vercel](https://monocromo-ecommerce.vercel.app).
 
 ## Funcionalidades
 
+### Tienda
+
 - Catálogo de productos obtenido desde **Cloud Firestore**, con filtro por categoría hecho en el servidor (`query` + `where`).
-- Detalle de cada producto con selector de cantidad que respeta el stock.
+- Detalle de cada producto con selector de cantidad que respeta el stock. Si un producto no tiene stock, no se puede agregar al carrito.
+- Etiquetas de stock en las tarjetas: **"Sin stock"** (y la tarjeta en gris) y **"Últimas unidades"** cuando quedan 3 o menos.
+- **Looks:** conjuntos armados con fotos propias. Cada look muestra sus prendas (traídas de Firestore), el precio total y un botón **"Comprar el look"** que agrega todas las prendas con stock al carrito.
+- Aviso emergente (_toast_) cada vez que se agrega algo al carrito, con un enlace para verlo.
 - Carrito global con Context API: agregar, cambiar cantidades, eliminar, vaciar, envío y total. Se guarda en `localStorage`, así no se pierde al recargar ni al iniciar sesión.
 - Registro (con nombre y apellido), inicio y cierre de sesión con **Firebase Authentication**. La sesión se mantiene al recargar la página.
 - Checkout protegido: solo se puede comprar con una sesión iniciada, y con productos en el carrito.
 - Checkout en cuatro pasos (Carrito → Envío → Pago → Listo), con formulario de envío validado, elección del método de pago y generación de la orden en Firestore, con su ID como confirmación.
 - Reglas de seguridad de Firestore.
+
+### Diseño y experiencia de uso
+
+- Diseño propio en escala de grises, hecho a partir de un prototipo, con las tipografías Bricolage Grotesque e Instrument Serif.
+- **Home** con portada (con el producto destacado traído de Firestore), frase de la marca, grilla de categorías, banner, vista previa de la colección y tira de looks.
+- Menú con **Productos**, **Categorías** (desplegable) y **Looks**, y menú hamburguesa en el celular.
+- Adaptado a computadora, tablet y celular.
+- **Animaciones:** pantalla de carga con contador (una sola vez por visita), entrada de la portada, zoom de la foto principal, secciones que aparecen al hacer scroll y banner que se abre. Se desactivan si el sistema tiene activado "reducir movimiento".
+- **Estados de carga:** tarjetas fantasma (_skeleton_) en el catálogo y un indicador giratorio en el detalle, los looks y la verificación de sesión.
+- **Estados vacíos y errores:** diseño propio para el carrito vacío, la categoría sin productos, el producto o look inexistente y la página 404. Los errores de carga tienen un botón **"Reintentar"**, y los de formularios se muestran en rojo según el sistema visual.
 
 ## Tecnologías
 
@@ -31,7 +48,9 @@ Proyecto final del curso de **React JS**. Se construye por etapas (pre-entregas)
 - [Bootstrap](https://getbootstrap.com/) para la grilla del detalle de producto
 - [react-icons](https://react-icons.github.io/react-icons/) para los íconos
 - [Fontsource](https://fontsource.org/) para las tipografías Bricolage Grotesque e Instrument Serif
+- Animaciones con CSS (`@keyframes`, `transition`, `animation-timeline`) e `IntersectionObserver`
 - ESLint
+- [Vercel](https://vercel.com/) para la publicación
 
 ## Instalación y ejecución
 
@@ -64,11 +83,14 @@ npm run dev
 
 ### Cargar los productos en Firestore
 
-El proyecto incluye un script que sube los productos de `scripts/data/products.json` a la colección `products`. Se usa una sola vez, con la base de datos en modo de prueba (las reglas definitivas no permiten escribir productos):
+El proyecto incluye un script que sube productos desde un archivo JSON de `scripts/data/` a la colección `products`:
 
 ```bash
-npm run seed
+npm run seed          # carga scripts/data/products.json
+npm run seed:nuevos   # carga scripts/data/products-nuevos.json
 ```
+
+Cada archivo se carga **una sola vez** (si se repite, los productos quedan duplicados). Como las reglas definitivas no permiten escribir productos, hay que habilitar la escritura de `products` en la consola de Firebase solo mientras corre el script, y volver a cerrarla enseguida.
 
 ## Variables de entorno
 
@@ -117,7 +139,7 @@ Un documento por producto. El ID lo genera Firestore y la app lo agrega al objet
 }
 ```
 
-Las categorías son `abrigos`, `tejidos`, `camisas`, `pantalones` y `accesorios`.
+Las categorías son `abrigos`, `tejidos`, `camisas`, `pantalones`, `accesorios` y `faldas`. La lista que usan el menú, los filtros y la grilla del Home está en `src/data/categorias.js`.
 
 #### `orders`
 
@@ -126,11 +148,11 @@ Un documento por compra, creado con `addDoc`. Ejemplo de estructura:
 ```json
 {
     "buyer": {
-        "nombre": "Cristina Gonzalez",
-        "telefono": "2991234567",
-        "direccion": "Av. Argentina 123",
-        "ciudad": "Neuquén",
-        "codigoPostal": "8300"
+        "nombre": "Ana Pérez",
+        "telefono": "1123456789",
+        "direccion": "Calle Falsa 123",
+        "ciudad": "Ciudad de ejemplo",
+        "codigoPostal": "1000"
     },
     "user": {
         "uid": "Xy12AbCd...",
@@ -174,13 +196,16 @@ Las reglas están en `firestore.rules` y publicadas en la consola de Firebase:
 
 ## Navegación
 
-La aplicación usa **React Router** (`react-router-dom`). En `App.jsx`, `BrowserRouter` envuelve toda la app y `Routes` decide qué vista mostrar según la dirección. La `Navbar` está fuera de `Routes`, por eso se ve en todas las páginas.
+La aplicación usa **React Router** (`react-router-dom`). En `App.jsx`, `BrowserRouter` envuelve toda la app y `Routes` decide qué vista mostrar según la dirección. La `Navbar` y el `Footer` están fuera de `Routes`, por eso se ven en todas las páginas. `ScrollToTop` lleva la página arriba de todo cada vez que cambia la ruta.
 
 | Ruta            | Componente            | Qué muestra                                           |
 | --------------- | --------------------- | ----------------------------------------------------- |
-| `/`             | `ItemListContainer`   | Todos los productos                                   |
+| `/`             | `Home`                | Portada, categorías, banner, vista previa y looks     |
+| `/coleccion`    | `ItemListContainer`   | Todos los productos, con filtros por categoría        |
 | `/category/:id` | `ItemListContainer`   | Solo los productos de la categoría indicada en la URL |
 | `/item/:id`     | `ItemDetailContainer` | El detalle del producto con ese `id`                  |
+| `/looks`        | `LooksStrip`          | Todos los looks                                       |
+| `/look/:id`     | `LookDetail`          | Las prendas de un look y el botón para comprarlo      |
 | `/cart`         | `Cart`                | El carrito de compras                                 |
 | `/login`        | `Login`               | Inicio de sesión                                      |
 | `/register`     | `Register`            | Registro de usuario                                   |
@@ -226,30 +251,51 @@ En `src/features/cart/context/CartContext.jsx`. Comparte el estado `cart` (un ar
 | `totalPrice`                   | Subtotal (precio × cantidad de cada producto), calculado con `.reduce()`.                                   |
 | `shipping`                     | Costo de envío: $5.000, o gratis si el subtotal llega a $150.000.                                           |
 | `totalConEnvio`                | Total a pagar: subtotal + envío.                                                                            |
+| `aviso` y `cerrarAviso`        | El mensaje del _toast_: `addItem` lo activa y `cerrarAviso` (con `useCallback`) lo cierra.                  |
 
 Todas las actualizaciones son **inmutables**: siempre se crea un array nuevo con el spread, `.map()` o `.filter()`. Al arrancar, el carrito se lee de `localStorage`, y un `useEffect` con `[cart]` lo guarda cada vez que cambia.
 
 ## Componentes
 
+### Compartidos
+
+- **Navbar**: logo (`Link` al inicio), los enlaces **Productos** y **Looks**, el desplegable **Categorías** (generado con `.map()` desde `categorias.js`), el `UserMenu` y el `CartWidget`. En el celular se convierte en menú hamburguesa.
+- **Footer**: enlaces de la tienda y de ayuda, y el logo grande.
+- **Toast**: el aviso de "Se agregó al carrito correctamente", que se cierra solo a los pocos segundos.
+- **Preloader**: la pantalla de carga con contador. Se muestra una vez por visita (usa `sessionStorage`).
+- **RevealOnScroll**: un `IntersectionObserver` que anima los elementos con la clase `reveal` cuando entran en la pantalla, y un `MutationObserver` que detecta los que aparecen después (por ejemplo, los productos que llegan de Firestore).
+- **ScrollToTop**: vuelve arriba al cambiar de página.
+- **Cargando**, **EstadoVacio** y **MensajeError**: el indicador de carga, los estados vacíos (con título, texto y botón) y la tarjeta de error con "Reintentar".
+
+### Home
+
+- **Hero**: la portada, con el producto destacado traído de Firestore. Sus textos e imagen se editan en `src/features/home/data/heroContent.jsx`.
+- **Manifesto**, **CategoryGrid** y **Banner**: la frase de la marca, la grilla de categorías y el banner "Hecho para durar".
+
 ### Catálogo
 
-- **Navbar**: logo (`Link` al inicio), categorías generadas con `.map()` como `NavLink` hacia `/category/:id`, el `UserMenu` y el `CartWidget`.
 - **UserMenu**: si hay sesión, muestra "Hola, nombre", el email y un botón con ícono para cerrar sesión; si no, un ícono que lleva al login. No muestra nada mientras se valida la sesión.
 - **CartWidget**: botón del carrito con la cantidad de unidades. Si hay productos, abre un desplegable con la lista, el total y "Ver carrito"; si está vacío, lleva a `/cart`.
-- **ItemListContainer**: lee la categoría de la URL con `useParams` y pide los productos a Firestore con `getProducts(id)`. Maneja la carga, los errores y el caso de una categoría sin productos. Se los pasa a `ItemList`.
-- **ItemList** y **ProductCard**: muestran la grilla de productos; cada card es un `Link` al detalle.
+- **ItemListContainer**: lee la categoría de la URL con `useParams` y pide los productos a Firestore con `getProducts(id)`. Muestra el _skeleton_ mientras carga, el error con "Reintentar" y el estado vacío si la categoría no tiene productos. Con la prop `vistaPrevia` (en el Home) muestra solo 4 productos y un enlace a toda la colección.
+- **ItemList** y **ProductCard**: muestran la grilla de productos; cada card es un `Link` al detalle, con zoom y "Ver detalle" al pasar el mouse, y la etiqueta de stock cuando corresponde.
+- **ProductSkeleton**: las tarjetas fantasma que se ven mientras cargan los productos.
 
 ### Detalle de producto
 
 - **ItemDetailContainer**: lee el `id` de la URL y obtiene el producto con `getProductById(id)`. Si no existe, muestra "Producto no encontrado" y un enlace al catálogo.
-- **ItemDetail**: la información completa del producto y el `ItemCount`; al agregar, llama a `addItem` del carrito.
+- **ItemDetail**: la información completa del producto y el `ItemCount`; al agregar, llama a `addItem` del carrito. Si no hay stock, muestra un aviso en lugar del contador.
 - **ItemCount**: contador que no baja de 1 ni supera el stock, con el botón "Agregar al carrito".
+
+### Looks
+
+- **LooksStrip**: la tira de looks (en el celular se desliza de costado). Los looks y los IDs de sus prendas están en `src/features/looks/data/looks.js`.
+- **LookDetail**: la foto del look, sus prendas (pedidas a Firestore con `Promise.all`), el total y el botón "Comprar el look".
 
 ### Carrito
 
 - **Cart**: la página `/cart`, con el estado vacío, la cantidad de unidades, la lista de `CartItem`, "Vaciar carrito" y el `CartSummary`.
 - **CartItem**: cada producto, con su contador, subtotal y botón "Eliminar".
-- **CartSummary**: subtotal, envío, total y el enlace "Finalizar compra" a `/checkout`.
+- **CartSummary**: subtotal, envío, total y el enlace "Iniciar compra" a `/checkout`.
 
 ### Usuarios
 
@@ -267,14 +313,25 @@ Todas las actualizaciones son **inmutables**: siempre se crea un array nuevo con
 
 ### Otras vistas
 
-- **NotFound**: página 404 con un enlace para volver al catálogo.
+- **NotFound**: página 404 con un enlace a la colección.
+
+## Publicación en Vercel
+
+La app está publicada en **[monocromo-ecommerce.vercel.app](https://monocromo-ecommerce.vercel.app)**, conectada al repositorio de GitHub: cada cambio en `main` se publica solo.
+
+- **`vercel.json`**: redirige todas las direcciones a `index.html`, para que las rutas internas (como `/item/:id` o `/checkout`) funcionen al recargar la página.
+- **Variables de entorno**: las seis `VITE_FIREBASE_*` están cargadas en la configuración del proyecto en Vercel, porque el `.env` no se sube al repositorio.
+- **Dominio autorizado**: `monocromo-ecommerce.vercel.app` está agregado en Firebase Authentication, para que el registro y el inicio de sesión funcionen en producción.
 
 ## Estructura
 
 ```
 ├── scripts/
-│   ├── data/products.json   # Productos para cargar en Firestore
-│   └── seedProducts.js      # Script de carga inicial (npm run seed)
+│   ├── data/
+│   │   ├── products.json         # Productos iniciales (npm run seed)
+│   │   └── products-nuevos.json  # Productos de los looks (npm run seed:nuevos)
+│   └── seedProducts.js      # Script de carga a Firestore
+├── public/img/              # Fotos de productos, categorías, looks y portada
 ├── src/
 │   ├── components/          # Piezas compartidas: Navbar, Footer, Toast, Preloader,
 │   │                        # ScrollToTop, RevealOnScroll, Cargando, EstadoVacio, MensajeError
@@ -297,9 +354,10 @@ Todas las actualizaciones son **inmutables**: siempre se crea un array nuevo con
 │   ├── main.jsx             # Punto de entrada: Bootstrap, estilos globales y tipografías
 │   └── index.css            # Estilos globales, reset y variables de color
 ├── .env.example             # Nombres de las variables de entorno
-└── firestore.rules          # Reglas de seguridad de Firestore
+├── firestore.rules          # Reglas de seguridad de Firestore
+└── vercel.json              # Configuración de las rutas en Vercel
 ```
 
 ## Autora
 
-Cristina Gonzalez · [GitHub](https://github.com/ceg1907)
+[@ceg1907](https://github.com/ceg1907) en GitHub
