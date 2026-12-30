@@ -5,6 +5,9 @@ import './ItemListContainer.css';
 import { getProducts } from '../../services/productsService';
 import ItemList from '../ItemList/ItemList';
 import { categorias } from '../../data/categorias';
+import ProductSkeleton from '../ProductSkeleton/ProductSkeleton';
+import EstadoVacio from '../EstadoVacio/EstadoVacio';
+import MensajeError from '../MensajeError/MensajeError';
 
 const CANTIDAD_VISTA_PREVIA = 4;
 
@@ -12,6 +15,7 @@ function ItemListContainer({ vistaPrevia }) {
     const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [intento, setIntento] = useState(0);
 
     const { id } = useParams();
 
@@ -30,19 +34,25 @@ function ItemListContainer({ vistaPrevia }) {
             }
         };
         getData();
-    }, [id]);
+    }, [id, intento]);
 
     if (loading) {
         return (
             <main className='box-main box-cargando'>
-                <p>Cargando productos...</p>
+                <ProductSkeleton
+                    cantidad={vistaPrevia ? CANTIDAD_VISTA_PREVIA : 8}
+                />
             </main>
         );
     }
     if (error) {
         return (
             <main className='box-main box-cargando'>
-                <p>Ha ocurrido un error, intentá más tarde.</p>
+                <MensajeError
+                    titulo='No pudimos cargar los productos.'
+                    texto='Revisá tu conexión e intentá de nuevo. Tu carrito sigue intacto.'
+                    onReintentar={() => setIntento(intento + 1)}
+                />
             </main>
         );
     }
@@ -50,6 +60,10 @@ function ItemListContainer({ vistaPrevia }) {
     const productosAMostrar = vistaPrevia
         ? items.slice(0, CANTIDAD_VISTA_PREVIA)
         : items;
+
+    const nombreCategoria = id
+        ? id.charAt(0).toUpperCase() + id.slice(1)
+        : 'la colección';
 
     return (
         <main className='box-main'>
@@ -85,7 +99,18 @@ function ItemListContainer({ vistaPrevia }) {
             </div>
 
             {productosAMostrar.length === 0 ? (
-                <p>No hay productos en esta categoría por ahora.</p>
+                <EstadoVacio
+                    dentro
+                    etiqueta='( Categoría vacía )'
+                    titulo={
+                        <>
+                            Nada por acá <span>todavía</span>
+                        </>
+                    }
+                    texto={`No hay productos en ${nombreCategoria} por ahora. Mirá el resto de la colección.`}
+                    linkTo='/coleccion'
+                    linkTexto='Ver todo'
+                />
             ) : (
                 <ItemList items={productosAMostrar} />
             )}

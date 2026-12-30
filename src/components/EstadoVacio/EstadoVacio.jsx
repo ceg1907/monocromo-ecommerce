@@ -11,32 +11,35 @@ const EstadoVacio = ({
     linkTexto,
     secundarioTo,
     secundarioTexto,
+    dentro,
 }) => {
-    return (
-        <main className='box-main estado-vacio'>
-            <div className='estado-vacio-contenido reveal'>
-                {visual}
-                <span className='estado-vacio-etiqueta'>{etiqueta}</span>
-                <h1 className='estado-vacio-titulo'>{titulo}</h1>
-                <p className='estado-vacio-texto'>{texto}</p>
-                <div className='estado-vacio-acciones'>
-                    <Link to={linkTo} className='btn-circulo'>
-                        {linkTexto}
-                        <span className='btn-circulo-icono' aria-hidden='true'>
-                            <HiOutlineArrowRight strokeWidth={2} />
-                        </span>
+    const Titulo = dentro ? 'h2' : 'h1';
+
+    const contenido = (
+        <div className='estado-vacio-contenido reveal'>
+            {visual}
+            <span className='estado-vacio-etiqueta'>{etiqueta}</span>
+            <Titulo className='estado-vacio-titulo'>{titulo}</Titulo>
+            <p className='estado-vacio-texto'>{texto}</p>
+            <div className='estado-vacio-acciones'>
+                <Link to={linkTo} className='btn-circulo'>
+                    {linkTexto}
+                    <span className='btn-circulo-icono' aria-hidden='true'>
+                        <HiOutlineArrowRight strokeWidth={2} />
+                    </span>
+                </Link>
+                {secundarioTo && (
+                    <Link to={secundarioTo} className='estado-vacio-secundario'>
+                        {secundarioTexto}
                     </Link>
-                    {secundarioTo && (
-                        <Link
-                            to={secundarioTo}
-                            className='estado-vacio-secundario'>
-                            {secundarioTexto}
-                        </Link>
-                    )}
-                </div>
+                )}
             </div>
-        </main>
+        </div>
     );
+
+    if (dentro) return contenido;
+
+    return <main className='box-main estado-vacio'>{contenido}</main>;
 };
 
 export default EstadoVacio;

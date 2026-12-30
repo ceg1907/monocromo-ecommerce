@@ -32,7 +32,7 @@ const Login = () => {
             error={error}
             loading={loading}>
             <p>
-                ¿No tenés cuenta?
+                ¿No tenés cuenta?{' '}
                 <Link to='/register' state={location.state}>
                     Registrate
                 </Link>

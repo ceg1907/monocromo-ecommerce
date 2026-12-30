@@ -33,7 +33,7 @@ const Register = () => {
             error={error}
             loading={loading}>
             <p>
-                ¿Ya tenés cuenta? <Link to='/login'>Iniciá sesión</Link>
+                ¿Ya tenés cuenta? <Link to='/login'> Iniciá sesión</Link>
             </p>
         </AuthForm>
     );
