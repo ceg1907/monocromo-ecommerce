@@ -48,7 +48,13 @@ function Navbar() {
                     </li>
                     <li
                         className={`navbar-categorias ${categoriasAbiertas ? 'abierto' : ''}`}
-                        onMouseLeave={() => setCategoriasAbiertas(false)}>
+                        onMouseLeave={() => {
+                            if (
+                                window.matchMedia('(min-width: 961px)').matches
+                            ) {
+                                setCategoriasAbiertas(false);
+                            }
+                        }}>
                         <button
                             type='button'
                             className={`indice-header navbar-categorias-boton ${enCategoria ? 'active' : ''}`}
