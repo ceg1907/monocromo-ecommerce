@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { HiOutlineCheck, HiOutlineXMark } from 'react-icons/hi2';
-import { useCart } from '../../context/CartContext';
+import { useCart } from '../../features/cart/context/CartContext';
 import './Toast.css';
 
 const DURACION = 3500;

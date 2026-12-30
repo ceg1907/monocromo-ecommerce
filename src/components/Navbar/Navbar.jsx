@@ -5,8 +5,8 @@ import {
     HiOutlineXMark,
 } from 'react-icons/hi2';
 import './Navbar.css';
-import CartWidget from '../CartWidget/CartWidget';
-import UserMenu from '../UserMenu/UserMenu';
+import CartWidget from '../../features/cart/components/CartWidget/CartWidget';
+import UserMenu from '../../features/auth/components/UserMenu/UserMenu';
 import { useState } from 'react';
 import { categorias } from '../../data/categorias';
 
