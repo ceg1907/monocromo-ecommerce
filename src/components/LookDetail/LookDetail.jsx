@@ -62,10 +62,10 @@ const LookDetail = () => {
             <img
                 src={look.img}
                 alt={look.nombre}
-                className='look-detalle-img'
+                className='look-detalle-img reveal'
             />
 
-            <div className='look-detalle-info'>
+            <div className='look-detalle-info reveal'>
                 <span className='look-detalle-numero'>
                     ( Look {String(numero).padStart(2, '0')} )
                 </span>

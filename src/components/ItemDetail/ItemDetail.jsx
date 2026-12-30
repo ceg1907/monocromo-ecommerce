@@ -10,7 +10,7 @@ const ItemDetail = ({ product }) => {
     };
     return (
         <article className='detail-product row g-5 align-items-start'>
-            <div className='col-md-6'>
+            <div className='col-md-6 reveal'>
                 <img
                     src={product.img}
                     alt={product.name}
@@ -18,7 +18,7 @@ const ItemDetail = ({ product }) => {
                 />
             </div>
 
-            <div className='detail-info col-md-6'>
+            <div className='detail-info col-md-6 reveal'>
                 <span className='detail-category'>{product.category}</span>
                 <h2 className='detail-title'>{product.name}</h2>
                 <p className='detail-price'>
