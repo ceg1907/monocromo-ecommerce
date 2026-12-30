@@ -1,14 +1,23 @@
-import { Link } from 'react-router-dom';
+import EstadoVacio from '../EstadoVacio/EstadoVacio';
 
 const NotFound = () => {
     return (
-        <main className='box-main'>
-            <h1>Página no encontrada</h1>
-            <p>La página que buscás no existe o fue movida.</p>
-            <Link to='/' className='btn-volver'>
-                Volver al catálogo
-            </Link>
-        </main>
+        <EstadoVacio
+            visual={
+                <span className='estado-vacio-numero' aria-hidden='true'>
+                    404
+                </span>
+            }
+            etiqueta='( Error 404 )'
+            titulo={
+                <>
+                    Esta página <span>no existe</span>
+                </>
+            }
+            texto='Puede que el link esté mal escrito o que la página se haya movido.'
+            linkTo='/coleccion'
+            linkTexto='Ir a la colección'
+        />
     );
 };
 

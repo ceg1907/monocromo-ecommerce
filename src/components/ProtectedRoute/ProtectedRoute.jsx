@@ -1,5 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import Cargando from '../Cargando/Cargando';
 
 const ProtectedRoute = ({ children }) => {
     const { user, loading } = useAuth();
@@ -7,8 +8,8 @@ const ProtectedRoute = ({ children }) => {
 
     if (loading) {
         return (
-            <main className='box-main'>
-                <p>Verificando sesión...</p>
+            <main className='box-main box-cargando'>
+                <Cargando texto='Verificando sesión...' />
             </main>
         );
     }

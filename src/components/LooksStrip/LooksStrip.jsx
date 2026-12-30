@@ -14,12 +14,12 @@ const LooksStrip = () => {
                 </span>
             </div>
 
-            <div className='looks-tira'>
+            <div className='looks-tira reveal'>
                 {looks.map((look, index) => (
                     <Link
                         key={look.id}
                         to={`/look/${look.id}`}
-                        className='look-tile reveal'>
+                        className='look-tile'>
                         <img
                             src={look.img}
                             alt={look.nombre}

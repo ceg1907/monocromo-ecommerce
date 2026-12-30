@@ -17,9 +17,11 @@ import Toast from './components/Toast/Toast';
 import LooksStrip from './components/LooksStrip/LooksStrip';
 import Preloader from './components/Preloader/Preloader';
 import RevealOnScroll from './components/RevealOnScroll/RevealOnScroll';
+import ScrollToTop from './components/ScrollToTop/ScrollToTop';
 function App() {
     return (
         <BrowserRouter>
+            <ScrollToTop />
             <AuthProvider>
                 <CartProvider>
                     <Preloader />
@@ -38,7 +40,14 @@ function App() {
                             path='/item/:id'
                             element={<ItemDetailContainer />}
                         />
-                        <Route path='/looks' element={<LooksStrip />} />
+                        <Route
+                            path='/looks'
+                            element={
+                                <main>
+                                    <LooksStrip />
+                                </main>
+                            }
+                        />
                         <Route path='/look/:id' element={<LookDetail />} />
                         <Route path='/cart' element={<Cart />} />
                         <Route path='/login' element={<Login />} />

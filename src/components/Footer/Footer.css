@@ -78,3 +78,21 @@
     font-size: 0.5em;
     vertical-align: super;
 }
+
+@media (max-width: 576px) {
+    .footer {
+        gap: 32px;
+        padding: 28px 24px;
+        border-radius: 28px;
+    }
+
+    .footer-columnas {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 16px;
+    }
+
+    .footer-frase {
+        grid-column: 1 / -1;
+        font-size: 26px;
+    }
+}

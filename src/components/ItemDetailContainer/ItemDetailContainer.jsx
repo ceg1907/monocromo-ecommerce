@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getProductById } from '../../services/productsService';
 import ItemDetail from '../ItemDetail/ItemDetail';
+import Cargando from '../Cargando/Cargando';
+import EstadoVacio from '../EstadoVacio/EstadoVacio';
 
 const ItemDetailContainer = () => {
     const [product, setProduct] = useState(null);
@@ -28,20 +30,24 @@ const ItemDetailContainer = () => {
 
     if (loading) {
         return (
-            <main className='box-main'>
-                <p>Cargando producto...</p>
+            <main className='box-main box-cargando'>
+                <Cargando texto='Cargando producto...' />
             </main>
         );
     }
     if (error) {
         return (
-            <main className='box-main'>
-                <h1>Producto no encontrado</h1>
-                <p>El producto que buscás no existe o ya no está disponible.</p>
-                <Link to='/' className='btn-volver'>
-                    Volver al catálogo
-                </Link>
-            </main>
+            <EstadoVacio
+                etiqueta='( Producto inexistente )'
+                titulo={
+                    <>
+                        Producto no <span>encontrado</span>
+                    </>
+                }
+                texto='El producto que buscás no existe o ya no está disponible.'
+                linkTo='/coleccion'
+                linkTexto='Volver al catálogo'
+            />
         );
     }
 

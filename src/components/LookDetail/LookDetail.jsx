@@ -6,6 +6,8 @@ import ProductCard from '../ProductCard/ProductCard';
 import './LookDetail.css';
 import { useCart } from '../../context/CartContext';
 import { HiOutlineArrowRight } from 'react-icons/hi2';
+import Cargando from '../Cargando/Cargando';
+import EstadoVacio from '../EstadoVacio/EstadoVacio';
 
 const LookDetail = () => {
     const { addItem } = useCart();
@@ -41,13 +43,17 @@ const LookDetail = () => {
 
     if (!look) {
         return (
-            <main className='box-main'>
-                <h1>Look no encontrado</h1>
-                <p>El look que buscás no existe o ya no está disponible.</p>
-                <Link to='/' className='btn-volver'>
-                    Volver al inicio
-                </Link>
-            </main>
+            <EstadoVacio
+                etiqueta='( Look inexistente )'
+                titulo={
+                    <>
+                        Look no <span>encontrado</span>
+                    </>
+                }
+                texto='El look que buscás no existe o ya no está disponible.'
+                linkTo='/looks'
+                linkTexto='Ver todos los looks'
+            />
         );
     }
 
@@ -62,16 +68,16 @@ const LookDetail = () => {
             <img
                 src={look.img}
                 alt={look.nombre}
-                className='look-detalle-img'
+                className='look-detalle-img reveal'
             />
 
-            <div className='look-detalle-info'>
+            <div className='look-detalle-info reveal'>
                 <span className='look-detalle-numero'>
                     ( Look {String(numero).padStart(2, '0')} )
                 </span>
                 <h1 className='look-detalle-titulo'>{look.nombre}</h1>
 
-                {loading && <p>Cargando prendas...</p>}
+                {loading && <Cargando texto='Cargando prendas...' />}
 
                 {error && (
                     <p>No pudimos cargar las prendas, intentá más tarde.</p>

@@ -4,6 +4,8 @@ import CartItem from '../CartItem/CartItem';
 import CartSummary from '../CartSummary/CartSummary';
 import './Cart.css';
 import CheckoutSteps from '../CheckoutSteps/CheckoutSteps';
+import { HiOutlineShoppingBag } from 'react-icons/hi2';
+import EstadoVacio from '../EstadoVacio/EstadoVacio';
 
 const Cart = () => {
     const {
@@ -19,17 +21,24 @@ const Cart = () => {
     return (
         <>
             {cart.length === 0 && (
-                <main className='box-main'>
-                    <h1 className='cart-titulo'>
-                        Tu <span>carrito</span>
-                    </h1>
-                    <p>
-                        Todavía no elegiste ninguna prenda. ¡Mirá la colección!
-                    </p>
-                    <Link to='/' className='btn-volver'>
-                        Volver al catálogo
-                    </Link>
-                </main>
+                <EstadoVacio
+                    visual={
+                        <span className='estado-vacio-icono' aria-hidden='true'>
+                            <HiOutlineShoppingBag strokeWidth={1.5} />
+                        </span>
+                    }
+                    etiqueta='( 0 productos )'
+                    titulo={
+                        <>
+                            Tu carrito está <span>vacío</span>
+                        </>
+                    }
+                    texto='Todavía no elegiste ninguna prenda. Mirá la colección o empezá por un look completo.'
+                    linkTo='/coleccion'
+                    linkTexto='Ver la colección'
+                    secundarioTo='/looks'
+                    secundarioTexto='o armá un look'
+                />
             )}
             {cart.length > 0 && (
                 <main className='box-main'>

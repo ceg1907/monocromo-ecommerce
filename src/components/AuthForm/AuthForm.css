@@ -54,7 +54,7 @@
 .auth-error {
     padding: 12px 16px;
     border-radius: 14px;
-    background-color: var(--color-fondo-suave);
-    color: var(--color-texto);
+    background-color: #f3e3e1;
+    color: #7a2622;
     font-size: 14px;
 }
