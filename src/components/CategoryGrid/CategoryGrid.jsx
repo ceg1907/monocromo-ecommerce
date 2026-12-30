@@ -20,7 +20,7 @@ const CategoryGrid = () => {
                     <Link
                         key={categoria.id}
                         to={`/category/${categoria.id}`}
-                        className={`categoria-tile ${index === 0 ? 'categoria-tile-grande reveal' : ''}`}>
+                        className={`categoria-tile reveal ${index === 0 ? 'categoria-tile-grande' : ''}`}>
                         <img
                             src={categoria.img}
                             alt=''

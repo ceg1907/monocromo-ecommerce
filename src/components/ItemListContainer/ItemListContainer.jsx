@@ -52,7 +52,7 @@ function ItemListContainer({ vistaPrevia }) {
         : items;
 
     return (
-        <main className='box-main'>
+        <main className='box-main box-cargando'>
             <div className='coleccion-encabezado'>
                 <h2 className='coleccion-titulo'>
                     La <span>colección</span>

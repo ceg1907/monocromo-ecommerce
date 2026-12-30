@@ -1,18 +1,24 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const RevealOnScroll = () => {
+    const vigiaRef = useRef(null);
+    const { pathname } = useLocation();
+
     useEffect(() => {
         const vigia = new IntersectionObserver(
             (entradas) => {
-                entradas.forEach((entrada) => {
-                    if (entrada.isIntersecting) {
+                entradas
+                    .filter((entrada) => entrada.isIntersecting)
+                    .forEach((entrada, i) => {
+                        entrada.target.style.transitionDelay = `${Math.min(i, 4) * 0.1}s`;
                         entrada.target.classList.add('visible');
                         vigia.unobserve(entrada.target);
-                    }
-                });
+                    });
             },
             { threshold: 0.15 },
         );
+        vigiaRef.current = vigia;
 
         const observar = (raiz) => {
             raiz.querySelectorAll('.reveal:not(.visible)').forEach((el) =>
@@ -39,6 +45,16 @@ const RevealOnScroll = () => {
             atento.disconnect();
         };
     }, []);
+
+    useEffect(() => {
+        const vigia = vigiaRef.current;
+        const footer = document.querySelector('.footer.reveal');
+        if (!vigia || !footer) return;
+
+        footer.classList.remove('visible');
+        footer.style.transitionDelay = '0s';
+        vigia.observe(footer);
+    }, [pathname]);
 
     return null;
 };
